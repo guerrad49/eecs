@@ -1,0 +1,30 @@
+\documentclass[tikz]{standalone}
+\input{preamble/figures}
+
+\begin{document}
+\begin{tikzpicture}
+	\coordinate (A) at (2,4); \node at (A) {\textbf{0}};
+	\coordinate (C) at (2,1.8); \node at (C) {$\boxed{E}$};
+	\coordinate (D) at (2,0.8); \node at (D) {$E(K,\mathbf{0})$};
+	\coordinate (F) at (1,1.8); \node at (F) {$K$};
+	\draw[-latex] (2,3.8) -- (2,2.1);
+	\draw[-latex] (2,1.5) -- (2,1);
+	\draw[-latex] (1.2,1.8) -- (1.7,1.8);
+
+	\draw[-] (2.7,0.8) -- (3.2,0.8) -- (3.2,3);
+	\draw[-latex] (3.2,3) -- (4.8,3);
+
+	\coordinate (G) at (5,4); \node at (G) {$T_0 \oplus T_1$};
+	\coordinate (H) at (5,3); \node at (H) {$\bigoplus$};
+	\coordinate (I) at (5,1.8); \node at (I) {$\boxed{E}$};
+	\coordinate (J) at (5,0.8); \node at (J) {$E(K,E(K,\mathbf{1}))$};
+	\coordinate (K) at (4,1.8); \node at (K) {$K$};
+
+	\node[right] at (5.2,3) {\color{red} $= E(K,\mathbf{1})$};
+
+	\draw[-latex] (5,3.8) -- (5,3.2);
+	\draw[-latex] (5,2.8) -- (5,2.1);
+	\draw[-latex] (5,1.5) -- (5,1);
+	\draw[-latex] (4.2,1.8) -- (4.7,1.8);
+\end{tikzpicture}
+\end{document}

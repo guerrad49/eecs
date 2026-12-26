@@ -1,0 +1,18 @@
+\documentclass[tikz]{standalone}
+\input{preamble/figures}
+
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+	bargraph,
+	title = {Average I.C. for Different Key Periods},
+	xmin = 0, xmax = 21,
+	ymin = 0,
+	bar width = 0.32cm,
+	width = 12cm,
+	height = 5cm
+]
+	\addplot table {hw01/c_ic_values};
+\end{axis}
+\end{tikzpicture}
+\end{document}

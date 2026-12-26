@@ -1,10 +1,5 @@
 \documentclass[tikz]{standalone}
-
-\ifdefined\STANDALONE  % Check if macro is defined.
-\else
-	\usepackage{amsmath}  % For \boxed.
-	\providecommand{\STANDALONE}{}
-\fi
+\input{preamble/figures}
 
 \begin{document}
 \begin{tikzpicture}
@@ -20,15 +15,15 @@
 	\node (r1_right) at   (3,0) {$L_0$};
 
 	% Arrows.
-    \draw[-latex]  (ip_left) -- (xor);
-    \draw[-latex] (ip_right) -- (r1_left);
+	\draw[-latex]  (ip_left) -- (xor);
+	\draw[-latex] (ip_right) -- (r1_left);
 	\draw[-latex] (ip_right) -- (des);
 	\draw[-latex]      (key) -- (des);
 	\draw[-latex]      (des) -- (xor);
 	\draw[-latex]      (xor) -- (r1_right);
 
-    % Title.
-    \node[rotate=90] at (-0.5,2) {\textbf{Encrypt}};
-	
+	% Title.
+	\node[rotate=90] at (-0.5,2) {\textbf{Encrypt}};
+
 \end{tikzpicture}
 \end{document}

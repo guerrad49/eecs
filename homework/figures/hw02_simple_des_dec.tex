@@ -1,9 +1,5 @@
 \documentclass[tikz]{standalone}
-
-\ifdefined\STANDALONE  % Check if macro is defined.
-\else
-	\providecommand{\STANDALONE}{}
-\fi
+\input{preamble/figures}
 
 \begin{document}
 \begin{tikzpicture}
@@ -15,11 +11,11 @@
 	\node (r1_right) at (3,4) {$L_0$};
 
 	% Arrows.
-    \draw[-latex] (ip_right) -- (r1_left);
+	\draw[-latex] (ip_right) -- (r1_left);
 	\draw[-latex]  (ip_left) -- (r1_right);
 
-    % Title.
-    \node[rotate=90] at (-0.5,2) {\textbf{Decrypt}};
+	% Title.
+	\node[rotate=90] at (-0.5,2) {\textbf{Decrypt}};
 
 \end{tikzpicture}
 \end{document}

@@ -1,0 +1,18 @@
+\documentclass[tikz]{standalone}
+\input{preamble/figures}
+
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+	bargraph,
+	title = {Frequency Distribution},
+	xmin = 0, xmax = 1,
+	ymin = 0, ymax = 40,
+	symbolic x coords = {
+		0,a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z,1
+	}
+]
+	\addplot table [header=false] {hw01/b_frequency};
+\end{axis}
+\end{tikzpicture}
+\end{document}

@@ -1,3 +1,10 @@
+% VSCode Light+ listings styles. Load in the main document only.
+%
+% Homework-specific identifiers (function names, macros, constants) do NOT
+% belong here; add them per listing or in a per-homework style that builds on
+% myCStyle or myPyStyle, e.g.
+%   \lstdefinestyle{hw02C}{style=myCStyle, moreemph=[2]{applyTransform}}
+
 \usepackage{xcolor}
 \usepackage{listings}
 
@@ -24,44 +31,32 @@
     showstringspaces = false
 }
 
-% Define style for C language.
+% Generic C style: keywords, control flow, libc functions, and standard types.
 \lstdefinestyle{myCStyle}{
     language    = C,
     style       = vsLight,
     keywordstyle = [1]\color{vsKeyword},
-    morekeywords = [1]{%
-        int, double, char, bool, void, sizeof, snprintf, 
-        TRIALS, ALPHA_SIZE, CIPHER_SIZE, 
-        MASK_LOW_28, MASK_LOW_32
-        },
+    morekeywords = [1]{int, double, char, bool, void, sizeof},
     emphstyle = [1]\color{vsControl},
     emph      = [1]{if, else, for, while, break, continue, return},
     emphstyle = [2]\color{vsFunction},
     emph      = [2]{%
-        fopen, fclose, fread, fscanf, pow, ceil, isalpha, 
-        main, malloc, memset, free, printf, 
-        readCipher, getAverageIOCs, setFrequency, getIOC, 
-        getBestKeySize, setEngFrequency, setCaesarShift, 
-        getChiSq, getChiMin, getDecrypt, 
-        applyTransform, leftShift, applySBox
-        },
+        fopen, fclose, fread, fscanf, pow, ceil, isalpha,
+        main, malloc, memset, free, printf, snprintf
+    },
     emphstyle = [3]\color{vsType},
     emph      = [3]{FILE, uint8_t, uint32_t, uint64_t}
 }
 
-% Define style for Python language.
+% Generic Python style: keywords, control flow, builtins, and types only.
 \lstdefinestyle{myPyStyle}{
     language    = Python,
     style       = vsLight,
     keywordstyle = [1]\color{vsKeyword},
-    morekeywords = [1]{INF, MODULO},
     emphstyle = [1]\color{vsControl},
-    emph      = [1]{if, else, elif, return},
+    emph      = [1]{if, else, elif, for, while, return},
     emphstyle = [2]\color{vsFunction},
-    emph      = [2]{%
-        print, pow, slope, ec_sum, 
-        array, identity
-        },
+    emph      = [2]{print, pow, abs},
     emphstyle = [3]\color{vsType},
-    emph      = [3]{int, np, range}
+    emph      = [3]{int, float, range}
 }

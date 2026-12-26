@@ -1,0 +1,47 @@
+% Main-document preamble. Loaded by homework/solutions.tex (and, through
+% the `subfiles` package, by any section file compiled on its own).
+% Standalone figures do NOT load this; they use preamble/figures.tex.
+
+\usepackage[top=20mm, left=15mm, right=15mm]{geometry}
+
+\usepackage{parskip}           % Paragraph spacing without manual indents
+\usepackage{multicol}          % Multi-column layouts
+\usepackage{enumitem}          % Custom list formatting
+\setlist[description]{style = unboxed, leftmargin = 0.55cm}
+
+\usepackage{amsmath, amssymb}  % Math symbols and environments
+\usepackage{graphicx}          % For \includegraphics
+\usepackage{colortbl}          % For \rowcolor and \cellcolor
+\usepackage{fancyvrb}          % For \VerbatimInput and BVerbatim
+\fvset{xleftmargin=15pt}
+
+\usepackage[
+    backend=bibtex,
+    style=numeric,
+    sorting=ydnt
+]{biblatex}
+\addbibresource{references.bib}
+
+\usepackage{subfiles}          % Modular docs: one file per homework
+
+% \includestandalone{figures/NAME} includes figures/NAME.pdf, which is built
+% from figures/NAME.tex by `make figures` (no -shell-escape needed).
+\usepackage[mode=image]{standalone}
+
+% Tight mod.
+\newcommand{\tmod}[1]{\mkern+4mu\mathrm{mod}\ #1}
+
+% Purple italic text (used for file path callouts).
+\newcommand{\purpText}[1]{%
+    \textit{\textcolor{purple}{#1}}%
+}
+
+\usepackage{hyperref}          % Load last
+% The title page and the first real page would otherwise both claim page.1.
+\hypersetup{
+    pageanchor=false,
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=cyan,
+    citecolor=red
+}

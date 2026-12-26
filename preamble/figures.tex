@@ -1,0 +1,28 @@
+% Minimal preamble for TikZ/pgfplots figures.
+% Loaded by every standalone figure in homework/figures/. The main document
+% does not need it: figures are compiled to PDF (`make figures`) and
+% included as images.
+
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows, matrix, fit, positioning}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\pgfplotsset{table/search path={generated,data}}
+
+% Shared style for bar graphs. Use fixed cm dimensions (not \textwidth).
+\pgfplotsset{
+    bargraph/.style={
+        xtick = data,
+        tickwidth = 0pt,
+        xticklabel style = {text height = 1.5ex},
+        ymajorgrids = true,
+        grid style = dashed,
+        ybar,
+        bar width = 0.5cm,
+        width = 16.5cm,
+        height = 5.4cm
+    }
+}

@@ -1,7 +1,14 @@
-\documentclass[../hw_sols.tex]{subfiles}
-\setlist[description]{style = unboxed, leftmargin = 0.55cm}
+% Path below is relative to homework/, where every build runs.
+\documentclass[solutions.tex]{subfiles}
 
 \begin{document}
+
+% Homework-specific listing style: highlight HW02 DES identifiers.
+\lstdefinestyle{hw02C}{
+	style        = myCStyle,
+	morekeywords = [1]{MASK_LOW_28, MASK_LOW_32},
+	moreemph     = [2]{applyTransform, leftShift, applySBox}
+}
 
 % =============================================================
 % ======================== PROBLEM 4.2 ========================
@@ -104,8 +111,7 @@ observe one round of DES encryption below [left].
 
 \begin{multicols}{3}
 	\hfill   % Flush right.
-	\includestandalone[mode=buildmissing, scale=0.75]
-		{figures/simple_des_enc}
+	\includestandalone[scale=0.75]{figures/hw02_simple_des_enc}
 
 	\begin{center}
 	\begin{tabular}{ c | c | c }
@@ -118,8 +124,7 @@ observe one round of DES encryption below [left].
 	\end{tabular}
 	\end{center}
 
-	\includestandalone[mode=buildmissing, scale=0.75]
-		{figures/simple_des_dec}
+	\includestandalone[scale=0.75]{figures/hw02_simple_des_dec}
 \end{multicols}
 
 \vspace{-0.25cm}
@@ -228,10 +233,11 @@ bitstring respectively.
 
 % VSCode snippet.
 \lstinputlisting[
-	style = myCStyle,
-	linerange = {17-32},
-	firstnumber = 17
-	]{des.c}
+	style              = hw02C,
+	linerange          = {part_a_begin-part_a_end},
+	rangeprefix        = //\ @@\ ,
+	includerangemarker = false
+]{scripts/des.c}
 
 The output of our code is the 48-bit key
 \begin{center}
@@ -252,10 +258,11 @@ Since $\mathbf{M} = \mathbf{K}$, have:
 
 % VSCode snippet.
 \lstinputlisting[
-	style = myCStyle,
-	linerange = {36-39},
-	firstnumber = 36
-	]{des.c}
+	style              = hw02C,
+	linerange          = {part_b_begin-part_b_end},
+	rangeprefix        = //\ @@\ ,
+	includerangemarker = false
+]{scripts/des.c}
 
 \begin{center}
 	$\mathbf{L_0}$ 
@@ -317,10 +324,11 @@ Then apply S-box substitutions accordingly.
 
 % VSCode snippet.
 \lstinputlisting[
-	style = myCStyle,
-	linerange = {54-64},
-	firstnumber = 54
-	]{des.c}
+	style              = hw02C,
+	linerange          = {part_e_begin-part_e_end},
+	rangeprefix        = //\ @@\ ,
+	includerangemarker = false
+]{scripts/des.c}
 
 This gives us
 \begin{center}
@@ -345,10 +353,11 @@ $\mathbf{B}$ = \verb|0x0c216d50| = \verb|00001100001000010110110101010000|.
 
 % VSCode snippet.
 \lstinputlisting[
-	style = myCStyle,
-	linerange = {68-72},
-	firstnumber = 68
-	]{des.c}
+	style              = hw02C,
+	linerange          = {part_f_begin-part_f_end},
+	rangeprefix        = //\ @@\ ,
+	includerangemarker = false
+]{scripts/des.c}
 
 \end{solution}
 
@@ -389,10 +398,11 @@ permutation as shown below.
 
 % VSCode snippet.
 \lstinputlisting[
-	style = myCStyle,
-	linerange = {87-89},
-	firstnumber = 87
-	]{des.c}
+	style              = hw02C,
+	linerange          = {part_i_begin-part_i_end},
+	rangeprefix        = //\ @@\ ,
+	includerangemarker = false
+]{scripts/des.c}
 
 Thus, the ciphertext is
 \begin{center}
@@ -419,10 +429,11 @@ as well as the three functions below.
 
 % VSCode snippet.
 \lstinputlisting[
-	style = myCStyle,
-	linerange = {98-132},
-	firstnumber = 98
-	]{des.c}
+	style              = hw02C,
+	linerange          = {helpers_begin-helpers_end},
+	rangeprefix        = //\ @@\ ,
+	includerangemarker = false
+]{scripts/des.c}
 \end{solution}
 
 
@@ -461,8 +472,7 @@ respectively. It follows that $P(b'_i) = b'_j$. Then
 Likewise, applying a left circular shift and $PC2$ yield the expected 
 results. See diagram below for reference.
 \begin{center}
-	\includestandalone[mode=buildmissing, scale=0.75]
-		{figures/full_des}
+	\includestandalone[scale=0.75]{figures/hw02_full_des}
 \end{center}
 
 Now we address the more involved portion. At the first XOR, we have 

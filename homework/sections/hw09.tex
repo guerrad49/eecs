@@ -1,0 +1,184 @@
+% Path below is relative to homework/, where every build runs.
+\documentclass[solutions.tex]{subfiles}
+
+
+\begin{document}
+
+%%=============================================================================
+%%=============================== PROBLEM 12.3 ================================
+%%=============================================================================
+
+\subsection*{Problem 12.3}
+
+At the beginning of Section 12.6, it was noted that given the CBC MAC of a 
+one-block message $X$, say $T = \text{MAC}(K, X)$, the adversary immediately 
+knows the CBC MAC for the two-block message $X || (X \oplus T)$ since this is 
+once again $T$. Justify this statement.
+
+%=== SOLUTION ===
+\begin{solution}
+
+\begin{minipage}{0.6\linewidth}
+	Suppose that an adversary begins with knowing $T = \text{MAC}(K,X)$ where 
+	$X$ is a one-block message. In general, it is known that MAC$(K,X)$ = 
+	$E(K, \Delta(M))$. However, since $X$ is a one-block message, it's clear 
+	that $\Delta(M) = X$ and MAC$(K,X)$ = $E(K,X)$ as per 
+	\textbf{Section 12.3}, pg.392. This explains why the initial value in our 
+	diagram is \textbf{0}. The adversary can then choose as a second block 
+	$X \oplus T$. Using the properties of XOR, we see in the right half of our 
+	diagram how $T \oplus (X \oplus T) = \color{red} X$. Clearly, this yields 
+	the exact same output $T$ which shows that 
+	MAC$(K, X \Vert (X \oplus T)) = T$.
+\end{minipage}
+\hspace{0.75cm}
+\begin{minipage}{0.3\linewidth}
+	\includestandalone{figures/hw09_cbc_mac}
+\end{minipage}
+
+\end{solution}
+
+
+\newpage
+
+
+%%=============================================================================
+%%=============================== PROBLEM 12.4 ================================
+%%=============================================================================
+
+\subsection*{Problem 12.4}
+
+In this problem, we demonstrate that for CMAC, a variant that XORs the second 
+key after applying the final encryption doesn't work. Let us consider this for 
+the case of the message being an integer multiple of the block size. Then, the 
+variant can be expressed as $\text{VMAC}(K, M) = \text{CBC}(K, M) \oplus K_1$. 
+Now suppose an adversary is able to ask for the MACs of three messages: the 
+message $\mathbf{0} = 0^n$, where n is the cipher block size; the message 
+$\mathbf{1} = 1^n$; and the message $\mathbf{1} || \mathbf{0}$. As a result of 
+these three queries, the adversary gets $T_0 = \text{CBC}(K, 0) \oplus K_1$; 
+$T_1 = \text{CBC}(K, 1) \oplus K_1$ and 
+$T_2 = \text{CBC}(K, [\text{CBC}(K, 1)]) \oplus K_1$. Show that the adversary 
+can compute the correct MAC for the (unqueried) message 
+$\mathbf{0} || (T0 \oplus T1)$.
+
+%=== SOLUTION ===
+\begin{solution}
+
+\begin{minipage}{0.55\linewidth}
+	We know that after three queries, the adversary gets $T_0$, $T_1$, and $T_2$ as defined in the problem. To compute the MAC, or tag, of $\mathbf{0} \Vert (T_0 \oplus T_1)$, we use the diagram on the right. The diagram on the right uses $E$ though we mean CBC. Notice two things:
+	\begin{align*}
+		T_0 = \text{CBC}(K,\mathbf{0}) \oplus K_1 \quad &\Rightarrow \quad
+		\text{CBC}(K,\mathbf{0}) = T_0 \oplus K_1 \\
+		T_1 = \text{CBC}(K,\mathbf{1}) \oplus K_1 \quad &\Rightarrow \quad
+		\text{CBC}(K,\mathbf{1}) = T_1 \oplus K_1.
+	\end{align*}
+	A simply XOR computation of the second round yields
+\end{minipage}
+\hspace{0.5cm}
+\begin{minipage}{0.35\linewidth}
+	\includestandalone{figures/hw09_cmac_variant}
+\end{minipage}
+
+	$$E(K,\mathbf{0}) \oplus (T_0 \oplus T_1) 
+	= (T_0 \oplus K_1) \oplus (T_0 \oplus T_1) 
+	= K_1 \oplus T_1 = \color{red} E(K,\mathbf{1}).$$
+
+Thus, the adversary has the MAC for $\mathbf{0} \Vert (T_0 \oplus T_1)$ as 
+shown below 
+	$$\text{CBC}(K,\mathbf{0}\Vert(T_0 \oplus T_1)) \oplus K_1 
+	= \text{CBC}(K,\text{CBC}(K,\mathbf{1})) \oplus K_1 = T_2.$$
+
+\end{solution}
+
+
+\newpage
+
+
+%%=============================================================================
+%%=============================== PROBLEM 12.5 ================================
+%%=============================================================================
+
+\subsection*{Problem 12.5}
+
+In the discussion of subkey generation in CMAC, it states that the block 
+cipher is applied to the block that consists entirely of 0 bits. The first 
+subkey is derived from the resulting string by a left shift of one bit and, 
+conditionally, by XORing a constant that depends on the block size. The second 
+subkey is derived in the same manner from the first subkey.
+
+\begin{description}
+
+%=== PART A ====
+\item[(a)] What constants are needed for block sizes of 192-bits and 256 bits?
+
+%=== SOLUTION ===
+\begin{solution}
+For the block size of 64, we have $p_1(x) = x^{64} + x^4 + x^3 + x + 1$ which 
+means the constant needed is simply $1 0 \dots 0 11011$ which contains 
+64 - 1 - (4 + 1) = 58 consecutive zeros. For block size 128, we have 
+$p_2(x) = x^{128} + x^7 + x^2 + x + 1$ which yields a constant 
+$1 0 \dots 0 10000111$ which contains 128 - 1 - (7 + 1) = 119 zeros.
+\end{solution}
+
+%=== PART B ====
+\item[(b)] Explain how the left shift and XOR accomplishes the desired result.
+
+%=== SOLUTION ===
+\begin{solution}
+
+It suffices to look at how $K_1$ is generated since $K_2$ is done in the same 
+manner. Consider further that we are working over GF($2^{64}$). We can 
+represent $L$ in polynomial form 
+$L(x) = c_{64}x^{64} + \dots + c_2 x^2 + c_1 x + c_0$ where 
+$c_i \in \mathbb{Z}_2$. Since $K_1 = L \cdot x$, we compute
+\begin{align*}
+	L(x) \cdot x \; 
+	=& \; (c_{63}x^{63} + \dots + c_2 x^2 + c_1 x + c_0) \cdot x \\
+	=& \; c_{63}x^{64} + \dots + c_2 x^3 + c_2 x + c_0x.
+\end{align*}
+
+Multiplying by $x$ then simply shifts all the coefficients of $L(x)$ to the 
+left by one position. This translates precisely to the binary representation. 
+If $c_{63} = 0$, no reduction is needed since $\deg(L(x) \cdot x) \leq 63$. 
+If $c_{63} = 1$, then $\deg(L(x) \cdot x) = 64$ and we need to reduce modulo 
+$p_1(x)$ (as defined in \textbf{(a)}). However, this is easy since both 
+$L(x) \cdot x$ and $p_1(x)$ are of equal degree so their quotient is 1. More 
+importantly, the remainder is just computed by $L(x) \cdot x - p_1(x)$ which 
+is equivalent to $\big(L(x) \cdot x \big)\oplus p_1(x)$ over the field. Thus, 
+we see that $K_1$ can be generated by a left shit and a conditional XOR.
+
+\end{solution}
+
+\end{description}
+
+
+\newpage
+
+
+%%=============================================================================
+%%=============================== PROBLEM 1 ===================================
+%%=============================================================================
+
+\subsection*{Problem 1}
+
+Suppose that $\text{Tag}_K$ is a MAC for fixed-length messages (of length $b$) 
+and that $\text{Tag}_K$ is unforgeable under adaptive chosen message attacks. 
+Construct a MAC $\text{Tag}'_K$ for variable length messages as follows. Given 
+a message $M$, break it into blocks $M_0, M_1, \dots, M_n$ of length $b$ 
+(padding the last block with the appropriate string of the form $10^*$). Let
+	\[ \text{Tag}'_K(M) 
+	= \text{Tag}_K(M_0) \oplus \text{Tag}_K(M_1) \oplus 
+	\dots \oplus \text{Tag}_K(M_n). \]
+True or False: $\text{Tag}'_K(M)$ is unforgeable under chosen message attack. 
+Prove your answer.
+
+%=== SOLUTION ===
+\begin{solution}
+False. An adversary can query an oracle for $\text{Tag}'_K(M_0)$ and 
+$\text{Tag}'_K(M_1)$ for some $M_0$ and $M_1$ of fixed length. Then, the 
+adversary takes $M_2 = M_0 \Vert M_1$ and can determine that
+	$$\text{Tag}'_k(M_2) = \text{Tag}'_k(M_0) \oplus \text{Tag}'_k(M_1).$$
+Hence, the adversary can forge the tag of some new message without using the 
+oracle.
+\end{solution}
+
+\end{document}

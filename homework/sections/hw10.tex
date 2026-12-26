@@ -1,0 +1,40 @@
+% Path below is relative to homework/, where every build runs.
+\documentclass[solutions.tex]{subfiles}
+
+
+\begin{document}
+
+%%=============================================================================
+%%=============================== PROBLEM 13.7 ================================
+%%=============================================================================
+
+\subsection*{Problem 13.7}
+
+It is tempting to try to develop a veration on Diffie-Hellman that could be 
+used as a digital signature. Here is one that is simpler than DSA and that 
+does not require a secret random number in addition to the private key.
+
+\textbf{Public elements:}   $q$   prime number
+ $\alpha$  $\alpha < q$ and $\alpha$ is primitive roote of $q$
+\textbf{Private key:} $X$  $X < q$
+\textbf{Public key:}   $Y = \alpha^X \tmod{q} \tmod{q}$
+
+To sign a message $M$, copmute $h = H(M)$, which is the hash code of the 
+message. We require that gcd$(h, q-1) = 1$. If not, append the hash to the 
+message and calculate a new hash. Continue this process until a hash code is 
+produced that is relatively prime to $(q - 1)$. Then calculate $Z$ to satisfy 
+$Z \equiv X \times h \tmod{q - 1}$. The signature of the message is 
+$\phi = \alpha^Z$. To verify the signature, a user copmutes $t$ such that 
+$t \times h = 1 \tmod{q - 1}$ and verifies $Y = \phi t \tmod{q}$.
+
+\begin{description}
+
+% ==== PART A ====
+\item[a.] Show that the scheme is unacceptable by describing a simple technique for forging a user's signature on an arbitrary message.
+
+% ==== SOLUTION ====
+
+
+\end{description}
+
+\end{document}

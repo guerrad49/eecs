@@ -1,0 +1,235 @@
+% Path below is relative to homework/, where every build runs.
+\documentclass[solutions.tex]{subfiles}
+
+\begin{document}
+
+% Homework-specific listing style: highlight HW08 Python identifiers.
+\lstdefinestyle{hw08Py}{
+	style        = myPyStyle,
+	morekeywords = [1]{MODULO},
+	moreemph     = [2]{array, identity},
+	moreemph     = [3]{np}
+}
+
+% =============================================================
+% ======================= PROBLEM 11.14 =======================
+% =============================================================
+
+\subsection*{Problem 11.14}
+
+Consider the SHA-3 option with a block size of 1024 bits and assume that each 
+of the lanes in the first message block ($P_0$) has at least one nonzero bit. 
+To start, all of the lanes in the internal state matrix that correspond to the 
+capacity portion of the initial state are all zeros. Show how long it will 
+take before all of these lanes have at least one nonzero bit. Note: Ignore the 
+permutation. That is, keep track of the original zero lanes even after they 
+have changed position in the matrix.
+
+
+\newpage
+
+
+% =============================================================
+% ======================= PROBLEM 11.16 =======================
+% =============================================================
+
+\subsection*{Problem 11.16}
+
+The function only affects $L[0, 0]$. Section 11.6 states that the changes to 
+$L[0, 0]$ diffuse through u and to all lanes of the state after a single 
+round.
+
+\begin{description}
+
+\item[a.] Show that this is so.
+
+\item[b.] How long before all of the bit positions in the matrix are 
+affected by the changes to $L[0, 0]$?
+
+\end{description}
+
+
+\newpage
+
+
+% =============================================================
+% ========================= PROBLEM 1 =========================
+% =============================================================
+
+\subsection*{Problem 1}
+
+The textbook definition of the SHA-3 function $\pi$ says that applying $\pi$ 
+to the $5 \times 5 \times 64$ array $a$ causes the updates
+	\[ a[x][y][z] \leftarrow a[x'][y'][z'], \]
+where
+	\[ \begin{bmatrix} x \\ y \end{bmatrix}
+	= 
+	\begin{bmatrix} 0 & 1 \\ 2 & 3 \end{bmatrix}
+	\begin{bmatrix} x' \\ y' \end{bmatrix}
+	\tmod{5} \]
+(The intended meaning here is that all updates to array a are made 
+simultaneously.) The Draft FIPS 202 document (SHA-3 handout on Canvas) 
+definition of $\pi$ says that applying $\pi$ to $a$ causes the updates
+	\[ a[x][y][z] \leftarrow a[x + 3y][x][z]. \]
+(Arithmetic on indices is done mod 5.) Show that these two definitions are 
+equivalent.
+
+% ==== SOLUTION ====
+\begin{solution}
+
+Let $\displaystyle M = \begin{bmatrix} 0 & 1 \\ 2 & 3 \end{bmatrix}$ with  
+$\det(M) = 3 \tmod{5}$. Use this to compute 
+	\[ M^{-1} = \frac{1}{3} \cdot 
+	\begin{bmatrix} 3 & -1 \\ -2 & 0 \end{bmatrix} 
+	= 
+	\begin{bmatrix} 1 & 3 \\ 1 & 0 \end{bmatrix} \tmod{5}. \]
+
+It follows that
+	\[ \begin{bmatrix} x \\ y \end{bmatrix} 
+	= 
+	M \begin{bmatrix} x' \\ y' \end{bmatrix} \tmod{5}
+	\quad \Rightarrow \quad
+	\begin{bmatrix} x' \\ y' \end{bmatrix} 
+	= 
+	M^{-1} \begin{bmatrix} x \\ y \end{bmatrix} 
+	=
+	\begin{bmatrix} x + 3y \\ x \end{bmatrix} \tmod{5}. \]
+
+This shows the two definitions are equivalent.
+
+\end{solution}
+
+
+\newpage
+
+
+% =============================================================
+% ========================= PROBLEM 2 =========================
+% =============================================================
+
+\subsection*{Problem 2}
+
+The matrix
+	\[ \begin{bmatrix} 0 & 1 \\ 2 & 3 \end{bmatrix} \]
+over $\mathbb{Z}_5$ occurs in the definition of the SHA-3 $\rho$ and $\pi$ 
+functions.
+
+\begin{description}
+
+% ==== PART A ====
+\item[a.] Use MATLAB or some other computer algebra system, or write a 
+program, to compute
+	\[ \begin{bmatrix} 0 & 1 \\ 2 & 3 \end{bmatrix}^t \]
+for $t = 1, 2, \dots, 24.$
+
+% ==== SOLUTION ====
+\begin{solution}
+
+The Python script \purpText{scripts/matrix\_powers.py} is used to compute 
+powers of the matrix over $\mathbb{Z}_5$ using the \verb|numpy| library.
+
+% VSCode snippet.
+\lstinputlisting[
+	style              = hw08Py,
+	linerange          = {powers_begin-powers_end},
+	rangeprefix        = \#\ @@\ ,
+	includerangemarker = false
+]{scripts/matrix_powers.py}
+
+The outputs are shown below.
+\begin{multicols}{4}
+	\VerbatimInput{generated/hw08/powers_of_m}
+\end{multicols}
+
+\end{solution}
+
+\newpage
+
+% ==== PART B ====
+\item[b.] Use part \textbf{a.} to show that for every pair $(x, y)$ in 
+$\mathbb{Z}_5 \times \mathbb{Z}_5$ except $(0, 0)$, there is an integer $t$ 
+in the range $0 \leq t < 24$ such that
+	\[ \begin{bmatrix} x \\ y \end{bmatrix}
+	= 
+	\begin{bmatrix} 0 & 1 \\ 2 & 3 \end{bmatrix}^t
+	\begin{bmatrix} 1 \\ 0 \end{bmatrix}
+	\tmod{5}. \]
+This shows that the definition of the SHA-3 function $\rho$ in the textbook 
+makes sense.
+
+% ==== SOLUTION ====
+\begin{solution}
+
+Let $\displaystyle M = \begin{bmatrix} 0 & 1 \\ 2 & 3 \end{bmatrix}$. 
+Multiplying $M^t$ by $\displaystyle \begin{bmatrix} 1 \\ 0 \end{bmatrix}$ 
+returns the first column of $M^t$. By inspecting the output of \textbf{a.}, 
+we see that the unit vectors 
+$\displaystyle 
+\left\{ 
+	\begin{bmatrix} 0 \\ 1 \end{bmatrix},
+	\begin{bmatrix} 1 \\ 0 \end{bmatrix} 
+\right\}$ 
+span the first column space of $M^t$ 
+$\left( \text{except} 
+	\displaystyle \begin{bmatrix} 0 \\ 0 \end{bmatrix} 
+\right)$.
+Thus, for every $(x,y)$, their exists a corresponding $t$.
+
+
+% Recall that multiplying a matrix by the unit vector 
+% $\displaystyle \begin{bmatrix} 1 \\ 0 \end{bmatrix}$ returns the first column 
+% of said matrix. Using the output of \textbf{(a)} and MATLAB notation, notice 
+% that
+% 	$$ A(:1,7) = \begin{bmatrix} 0 \\ 1 \end{bmatrix}, \quad
+% 	A(:1,1) = \begin{bmatrix} 0 \\ 2 \end{bmatrix}, \quad
+% 	A(:1,13) = \begin{bmatrix} 0 \\ 3 \end{bmatrix}, \quad
+% 	A(:1,19) = \begin{bmatrix} 0 \\ 4 \end{bmatrix}.$$
+
+% If we continue to organize vectors $A(:,1,t)$, we see that collectively, they 
+% form the span
+% $\displaystyle 
+% \left\{ 
+% 	\begin{bmatrix} 0 \\ 1 \end{bmatrix},
+% 	\begin{bmatrix} 1 \\ 0 \end{bmatrix} 
+% \right\}$ 
+% except 
+% $\displaystyle \begin{bmatrix} 0 \\ 0 \end{bmatrix}$.
+
+% Also notice that $A(:,:,24) = A(:,:,0) = I$. This allows us to think of 
+% $t \in \mathbb{Z}_{24}$ rather than $t = 1:24$. Furthermore, we see that the 
+% map $f: t \to (x,y)$, where $(x,y) \in \mathbb{Z}_5 \times \mathbb{Z}_5$ 
+% except $(0,0)$, is bijective which by definition means that $f$ is injective.
+
+\end{solution}
+
+% ==== PART C ====
+\item[c.] Show that the SHA-3 function $\pi$ is a permutation. That is, it 
+is a one-to-one, onto function from $\{0, 1\}^{1600}$ to $\{0, 1\}^{1600}$.
+
+% ==== SOLUTION ====
+\begin{solution}
+Using the definition of the SHA-3 function $\pi$, consider any index triplet 
+$(x',y',z)$. It's obvious that $z \to z$ is a trivial bijection so we need 
+only consider what happens with the pair $(x',y')$ modulo 5. But any choice 
+of $(x',y')$ can be expressed as in \textbf{(b)}.
+\end{solution}
+
+\end{description}
+
+
+\newpage
+
+
+% =============================================================
+% ========================= PROBLEM 3 =========================
+% =============================================================
+
+\subsection*{Problem 3}
+
+Suppose in the sponge construction of a variable length hash function $h$ from 
+a collision resistant fixed length function $f$, the capacity $c$ is set to 4. 
+Give a simple method to find a collision for $h$. Why is this not a problem 
+for SHA-3?
+
+
+\end{document}

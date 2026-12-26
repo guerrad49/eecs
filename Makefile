@@ -7,8 +7,8 @@
 #   .tex files (figures/, scripts/, data/, generated/) resolve.
 # - TEXINPUTS lets \input{preamble/...} find the shared preamble files.
 #   The trailing ":" keeps TeX's default search path.
-# - Intermediate files (.aux, .log, .bcf, .bbl, ...) go to build/; PDFs
-#   are written next to their sources.
+# - Intermediate files (.aux, .log, .bbl, .blg, ...) and built document PDFs
+#   go to build/; figure PDFs are written next to their sources for standalone.
 
 BUILD := $(CURDIR)/build
 export TEXINPUTS := $(CURDIR):$(TEXINPUTS)
@@ -24,14 +24,15 @@ FIG_PDF  := $(FIG_SRC:.tex=.pdf)
 SECTIONS := $(patsubst homework/sections/%.tex,%,\
               $(wildcard homework/sections/*.tex))
 
-.PHONY: all pdf figures generated venv rebuild watch clean distclean help \
+.PHONY: all pdf figures generated venv rebuild watch clean help \
         $(SECTIONS)
 
 all: pdf
 
 pdf: figures
 	cd homework && BIBINPUTS="$(CURDIR)/homework:$(BUILD)/main:$(BIBINPUTS)" \
-	  $(LATEXMK) -auxdir=$(BUILD)/main solutions.tex
+	  $(LATEXMK) -auxdir=$(BUILD)/main -outdir=$(BUILD) solutions.tex
+	@echo "Wrote build/solutions.pdf"
 
 # --- figures: homework/figures/NAME.tex -> homework/figures/NAME.pdf ---
 # Rebuilt when the figure source, shared figure preamble, or plotted data changes.
@@ -67,21 +68,18 @@ rebuild:
 	rm -f $(FIG_PDF)
 	$(MAKE) figures
 	cd homework && BIBINPUTS="$(CURDIR)/homework:$(BUILD)/main:$(BIBINPUTS)" \
-	  $(LATEXMK) -g -auxdir=$(BUILD)/main solutions.tex
+	  $(LATEXMK) -g -auxdir=$(BUILD)/main -outdir=$(BUILD) solutions.tex
 
 # --- rebuild on save ---
 watch: figures
 	cd homework && BIBINPUTS="$(CURDIR)/homework:$(BUILD)/main:$(BIBINPUTS)" \
-	  $(LATEXMK) -pvc -auxdir=$(BUILD)/main solutions.tex
+	  $(LATEXMK) -pvc -auxdir=$(BUILD)/main -outdir=$(BUILD) solutions.tex
 
 clean:
 	rm -rf $(BUILD) $(FIG_PDF)
 
-distclean: clean
-	rm -f homework/solutions.pdf
-
 help:
-	@echo "make            build homework/solutions.pdf"
+	@echo "make            build build/solutions.pdf"
 	@echo "make hw08       build one homework -> build/sections/hw08.pdf"
 	@echo "make figures    build homework/figures/*.pdf (what changed)"
 	@echo "make venv       create homework/scripts/.venv and install deps"
@@ -89,4 +87,3 @@ help:
 	@echo "make rebuild    delete figure PDFs and rebuild everything"
 	@echo "make watch      rebuild on save (latexmk -pvc)"
 	@echo "make clean      remove build/ and figure PDFs"
-	@echo "make distclean  clean + remove homework/solutions.pdf"

@@ -17,7 +17,7 @@ Cryptography, Winter 2018).
 
 Always build through `make`, from the repository root:
 
-    make                 # build homework/solutions.pdf (figures first)
+    make                 # build build/solutions.pdf (figures first)
     make hw08            # one homework only -> build/sections/hw08.pdf
     make figures         # build homework/figures/*.pdf (only what changed)
     make venv            # create homework/scripts/.venv, install deps
@@ -25,11 +25,10 @@ Always build through `make`, from the repository root:
     make rebuild         # delete figure PDFs and rebuild everything
     make watch           # rebuild on save (latexmk -pvc)
     make clean           # remove build/ and figure PDFs
-    make distclean       # clean + remove homework/solutions.pdf
 
-Intermediate files (`.aux`, `.log`, `.bbl`, `.blg`, ...) go to `build/`.
-Final PDFs are written next to their sources (`homework/solutions.pdf`,
-`homework/figures/*.pdf`).
+Intermediate files (`.aux`, `.log`, `.bbl`, `.blg`, ...) and built document
+PDFs (`build/solutions.pdf`, `build/sections/*.pdf`) go to `build/`. Standalone
+figure PDFs are written next to their sources (`homework/figures/*.pdf`).
 
 The Makefile is the only build configuration; there is no `latexmkrc`. It
 runs `latexmk` from `homework/` and sets `TEXINPUTS` so that
@@ -48,10 +47,9 @@ you replicate that setup (`TEXINPUTS=<repo root>:`, working directory
 │   ├── exam.tex         `exam` class config (solution title)
 │   ├── listings.tex     VSCode Light+ listing styles for C and Python
 │   └── figures.tex      TikZ/pgfplots packages and styles (standalone figures only)
-├── build/               intermediate files and single-section PDFs (gitignored)
+├── build/               built PDFs (solutions.pdf, sections/*.pdf) and aux files (gitignored)
 └── homework/
     ├── solutions.tex    main document
-    ├── solutions.pdf    built output
     ├── references.bib   bibliography (bibtex)
     ├── sections/        one file per homework (subfiles)
     ├── figures/         standalone TikZ/pgfplots figures (built to PDF)

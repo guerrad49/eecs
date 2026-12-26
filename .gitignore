@@ -165,13 +165,9 @@ _minted*
 homework/figures/*.pdf
 homework/sections/*.pdf
 
-# Build output from `make` (intermediate files for the main document,
-# sections, and figures).
+# Build output from `make` (build/solutions.pdf, build/sections/*.pdf, and
+# intermediate files for the main document, sections, and figures).
 build/
-
-# Optional: stop tracking the built PDF (it changes on every rebuild). If it is
-# already tracked, also run: git rm --cached homework/solutions.pdf
-# homework/solutions.pdf
 
 ## macOS / Python / C
 .DS_Store

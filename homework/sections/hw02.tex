@@ -98,10 +98,10 @@ value of the input K, to \textbf{a.} and \textbf{b.}.
 	\item What would the decryption look like?
 \end{enumerate}
 
-\begin{description}
+\begin{parts}
 
 % ==== PART A ====
-\item[a.] 32-bit string of zero
+\part 32-bit string of zero
 
 % ==== SOLUTION ====
 \begin{solution}
@@ -142,7 +142,7 @@ compute $\text{IP}^{-1}\big( L_0 \Vert R_0 \big) = \textbf{M}$.
 \end{solution}
 
 % ==== PART B ====
-\item[b.] R
+\part R
 
 % ==== SOLUTION ====
 \begin{solution}
@@ -193,7 +193,7 @@ compute $\text{IP}^{-1}\big( L_0 \Vert R_0 \big) = \textbf{M}$.
 
 \end{solution}
 
-\end{description}
+\end{parts}
 
 
 \newpage
@@ -219,10 +219,10 @@ plaintext, namely:
 \end{tabular}
 \end{center}
 
-\begin{description}
+\begin{parts}
 
 % ==== PART A ====
-\item[a.] Derive $K_1$, the first-round subkey.
+\part Derive $K_1$, the first-round subkey.
 
 % ==== SOLUTION =====
 \begin{solution}
@@ -249,7 +249,7 @@ The output of our code is the 48-bit key
 \end{solution}
 
 % ==== PART B ====
-\item[b.] Derive $L_0$, $R_0$.
+\part Derive $L_0$, $R_0$.
 
 % ==== SOLUTION =====
 \begin{solution}
@@ -276,7 +276,7 @@ Since $\mathbf{M} = \mathbf{K}$, have:
 \end{solution}
 
 % ==== PART C ====
-\item[c.] Expand $R_0$ to get $E[R_0]$, where $E[\cdot]$ is the expansion 
+\part Expand $R_0$ to get $E[R_0]$, where $E[\cdot]$ is the expansion 
 function of Table S.1.
 
 % ==== SOLUTION =====
@@ -294,7 +294,7 @@ The result of \verb|applyTransform("expansion", r_zero, 32)| is
 
 
 % ==== PART D ====
-\item[d.] Calculate $A = E[R_0] \oplus K_1$.
+\part Calculate $A = E[R_0] \oplus K_1$.
 
 % ==== SOLUTION =====
 \begin{solution}
@@ -304,7 +304,7 @@ The result of \verb|applyTransform("expansion", r_zero, 32)| is
 \end{solution}
 
 % ==== PART E ====
-\item[e.] Group the 48-bit result of (d) into sets of 6 bits and evaluate 
+\part Group the 48-bit result of (d) into sets of 6 bits and evaluate 
 the corresponding S-box substitutions.
 
 % ==== SOLUTION =====
@@ -343,7 +343,7 @@ This gives us
 \end{solution}
 
 % ==== PART F ====
-\item[f.] Concatenate the results of (e) to get a 32-bit result, $B$.
+\part Concatenate the results of (e) to get a 32-bit result, $B$.
 
 % ==== SOLUTION =====
 \begin{solution}
@@ -362,7 +362,7 @@ $\mathbf{B}$ = \verb|0x0c216d50| = \verb|00001100001000010110110101010000|.
 \end{solution}
 
 % ==== PART G ====
-\item[g.] Apply the permutation to get $P(B)$.
+\part Apply the permutation to get $P(B)$.
 
 % ==== SOLUTION =====
 \begin{solution}
@@ -375,7 +375,7 @@ The result of \verb|applyTransform("permutation", B, 32)| is
 \end{solution}
 
 %=== PART H ====
-\item[h.] Calculate $R1 = P(B) \oplus L_0$.
+\part Calculate $R1 = P(B) \oplus L_0$.
 
 % ==== SOLUTION =====
 \begin{solution}
@@ -388,7 +388,7 @@ $\mathbf{R_1}
 \newpage
 
 % ==== PART I ====
-\item[i.] Write down the ciphertext.
+\part Write down the ciphertext.
 
 % ==== SOLUTION =====
 \begin{solution}
@@ -416,7 +416,7 @@ Thus, the ciphertext is
 
 \end{solution}
 
-\end{description}
+\end{parts}
 
 
 \vspace{0.5cm}
@@ -446,10 +446,10 @@ as well as the three functions below.
 
 \subsection*{Problem 4.14}
 
-\begin{description}
+\begin{parts}
 
 % ==== PART A ====
-\item[a.] Let $X'$ be the bitwise complement of $X$. Prove that if the 
+\part Let $X'$ be the bitwise complement of $X$. Prove that if the 
 complement of the plaintext block is taken and the complement of an 
 encryption key is taken, then the result of DES encryption with these values 
 is the complement of the original ciphertext. That is,
@@ -510,7 +510,7 @@ Thus, proving if $Y = E(K,X)$, then $Y' = E(K',X')$.
 \end{solution}
 	
 % ==== PART B ====
-\item[b.] It has been said that a brute-force attack on DES requires searching 
+\part It has been said that a brute-force attack on DES requires searching 
 a key space of $2^{56}$ keys. Does the result of part (a) change that?
 
 % ==== SOLUTION =====
@@ -521,7 +521,7 @@ has already been performed to find $Y$. Hence, the true key space is actually
 $2^{56}/2 = 2^{55}$, which is still large.
 \end{solution}
 
-\end{description}
+\end{parts}
 
 
 \end{document}

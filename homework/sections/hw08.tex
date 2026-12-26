@@ -39,14 +39,14 @@ The function only affects $L[0, 0]$. Section 11.6 states that the changes to
 $L[0, 0]$ diffuse through u and to all lanes of the state after a single 
 round.
 
-\begin{description}
+\begin{parts}
 
-\item[a.] Show that this is so.
+\part Show that this is so.
 
-\item[b.] How long before all of the bit positions in the matrix are 
+\part How long before all of the bit positions in the matrix are 
 affected by the changes to $L[0, 0]$?
 
-\end{description}
+\end{parts}
 
 
 \newpage
@@ -114,10 +114,10 @@ The matrix
 over $\mathbb{Z}_5$ occurs in the definition of the SHA-3 $\rho$ and $\pi$ 
 functions.
 
-\begin{description}
+\begin{parts}
 
 % ==== PART A ====
-\item[a.] Use MATLAB or some other computer algebra system, or write a 
+\part Use MATLAB or some other computer algebra system, or write a 
 program, to compute
 	\[ \begin{bmatrix} 0 & 1 \\ 2 & 3 \end{bmatrix}^t \]
 for $t = 1, 2, \dots, 24.$
@@ -146,7 +146,7 @@ The outputs are shown below.
 \newpage
 
 % ==== PART B ====
-\item[b.] Use part \textbf{a.} to show that for every pair $(x, y)$ in 
+\part Use part \textbf{a.} to show that for every pair $(x, y)$ in 
 $\mathbb{Z}_5 \times \mathbb{Z}_5$ except $(0, 0)$, there is an integer $t$ 
 in the range $0 \leq t < 24$ such that
 	\[ \begin{bmatrix} x \\ y \end{bmatrix}
@@ -203,7 +203,7 @@ Thus, for every $(x,y)$, their exists a corresponding $t$.
 \end{solution}
 
 % ==== PART C ====
-\item[c.] Show that the SHA-3 function $\pi$ is a permutation. That is, it 
+\part Show that the SHA-3 function $\pi$ is a permutation. That is, it 
 is a one-to-one, onto function from $\{0, 1\}^{1600}$ to $\{0, 1\}^{1600}$.
 
 % ==== SOLUTION ====
@@ -214,7 +214,7 @@ only consider what happens with the pair $(x',y')$ modulo 5. But any choice
 of $(x',y')$ can be expressed as in \textbf{(b)}.
 \end{solution}
 
-\end{description}
+\end{parts}
 
 
 \newpage

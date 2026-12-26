@@ -20,10 +20,10 @@ ciphertext character. The affine Caesar cipher is not one-to-one for all
 values of $a$. For example, for $a = 2$ and $b = 3$, then \newline
 $E([a,b], 0) = E([a,b], 13) = 3$.
 
-\begin{description}
+\begin{parts}
 
 % ==== PART A ====
-\item[a.] Are there any limitations on the value of $b$? Explain why or why 
+\part Are there any limitations on the value of $b$? Explain why or why 
 not.
 
 % ==== SOLUTION ====
@@ -33,7 +33,7 @@ $b \in \mathbb{Z}_{26}$ so each shift is unique.
 \end{solution}
 
 % ==== PART B ====
-\item[b.] Determine which values of $a$ are not allowed.
+\part Determine which values of $a$ are not allowed.
 
 % ==== SOLUTION ====
 \begin{solution}
@@ -43,7 +43,7 @@ For $a^{-1} \tmod{26}$ to exists, we require $\gcd(a,26) = 1$. Hence, $a$
 cannot be even or 13.
 \end{solution}
 
-\end{description}
+\end{parts}
 
 
 \newpage
@@ -186,10 +186,10 @@ sw meresu cove crew of twelve request any information
 
 \subsection*{Problem 3.11}
 
-\begin{description}
+\begin{parts}
 
 % ==== PART A ====
-\item[a.] Using this Playfair matrix:
+\part Using this Playfair matrix:
 \begin{center}
 \begin{tabular}{ | c | c | c | c | c | }
 	\hline
@@ -224,7 +224,7 @@ CIPHER: UZ TB DL GZ PN NW LG TG TU ER VO LD BD UH FP ER HW QS RZ
 \end{solution}
 
 % ==== PART B ====
-\item[b.] Repeat part \textbf{a.} using the keyword \textit{largest}.
+\part Repeat part \textbf{a.} using the keyword \textit{largest}.
 
 % ==== SOLUTION ====
 \begin{solution}
@@ -254,7 +254,7 @@ CIPHER: UZ TB DL GZ PN NW LG TG TU ER OV DL BD UH PF ER HW QS RZ
 \end{solution}
 
 % ==== PART C ====
-\item[c.] How do you account for the results of this problem? Can you 
+\part How do you account for the results of this problem? Can you 
 generalize your conclusion?
 
 % ==== SOLUTION ====
@@ -277,7 +277,7 @@ equivalent to any shift and thus providing a new ciphertext.
 
 \end{solution}
 
-\end{description}
+\end{parts}
 
 
 \newpage
@@ -289,10 +289,10 @@ equivalent to any shift and thus providing a new ciphertext.
 
 \subsection*{Problem 3.14}
 
-\begin{description}
+\begin{parts}
 
 % ==== PART A ====
-\item[a.] Encrypt the message "meet me at the usual place at ten rather than 
+\part Encrypt the message "meet me at the usual place at ten rather than 
 eight o clock" using the Hill cipher with the key 
 $\begin{bmatrix} 7 & 3 \\ 2 & 5 \end{bmatrix}$. 
 Show your calculations and the result.
@@ -341,7 +341,7 @@ CIPHER: OE OD OE MR QI KY WD XW EK CM PW CZ PZ RO AN SA EB FX KJ YA MP
 \end{solution}
 
 % ==== PART B ====
-\item[b.] Show the calculations for the corresponding decryption of the 
+\part Show the calculations for the corresponding decryption of the 
 ciphertext to recover the original plaintext.
 
 % ==== SOLUTION ====
@@ -373,7 +373,7 @@ This recovers plaintext matrix $P$ from part \textbf{a}.
 
 \end{solution}
 
-\end{description}
+\end{parts}
 
 
 \newpage
@@ -385,10 +385,11 @@ This recovers plaintext matrix $P$ from part \textbf{a}.
 
 \subsection*{Problem 3.18}
 
-\begin{description}
+\begin{parts}
+\setcounter{partno}{1}  % Start at part b.
 
 % ==== PART B ====
-\item[b.] Determine the inverse mod 26 of
+\part Determine the inverse mod 26 of
 	\[ \begin{bmatrix}
 		6  & 24 &  1 \\ 
 		13 & 16 & 10 \\ 
@@ -446,7 +447,7 @@ Lastly, notice that $25 \cdot 25 \equiv 1 \tmod{26}$ so we take the product
 
 \end{solution}
 
-\end{description}
+\end{parts}
 
 
 \newpage

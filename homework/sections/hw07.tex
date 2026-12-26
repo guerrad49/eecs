@@ -9,10 +9,10 @@
 
 \subsection*{Problem 11.2}
 
-\begin{description}
+\begin{parts}
 
 % ==== PART A ====
-\item[a.] Consider the Davies and Price hash code scheme described in 
+\part Consider the Davies and Price hash code scheme described in 
 Section 11.4 and assume that DES is used as the encryption algorithm:
 	\[ H_i = H_{i-1} \oplus E(M_i, H_{i-1}) \]
 Recall the complementarity property of DES (Problem 3.14): If $Y = E(K, X)$, 
@@ -52,7 +52,7 @@ $\mathbf{H_i}$ and consequently the entire hash code.
 \end{solution}
 
 % ==== PART B ====
-\item[b.] Show that a similar attack will succeed against the scheme proposed 
+\part Show that a similar attack will succeed against the scheme proposed 
 in [MEYE88]:
 	\[ H_i = M_i \oplus E(H_{i-1}, M_i) \]
 
@@ -68,7 +68,7 @@ alter blocks $\mathbf{M_i}$ so that
 This shows that all $\mathbf{H_i}$ are unaltered.
 \end{solution}
 
-\end{description}
+\end{parts}
 
 
 \newpage
@@ -80,10 +80,10 @@ This shows that all $\mathbf{H_i}$ are unaltered.
 
 \subsection*{Problem 11.3}
 
-\begin{description}
+\begin{parts}
 
 % ==== PART A ====
-\item[a.] Consider the following hash function. Messages are in the form of a 
+\part Consider the following hash function. Messages are in the form of a 
 sequence of numbers in $Z_n, M = (a_1, a_2, \dots a_t)$. The hash value $h$ 
 is calculated as $\displaystyle \left( \sum_{i=1}^t a_i \right)$ for some 
 predefined value $n$. Does this hash function satisfy any of the requirements 
@@ -96,7 +96,7 @@ relatively easy to compute the finite sum of $a_i$.
 \end{solution}
 
 % ==== PART B ====
-\item[b.] Repeat part \textbf{a.} for the hash function 
+\part Repeat part \textbf{a.} for the hash function 
 $\displaystyle \left( \sum_{i=1}^t (a_i)^2 \right) \tmod{n}$.
 
 % ==== SOLUTION ====
@@ -108,7 +108,7 @@ for more efficiency.
 \end{solution}
 
 % ==== PART C ====
-\item[c.] Calculate the hash function of part \textbf{b.} for 
+\part Calculate the hash function of part \textbf{b.} for 
 $M = (189, 632, 900, 722, 349)$ and $n = 989$.
 
 % ==== SOLUTION ====
@@ -122,7 +122,7 @@ Here we compute the hash value $h$ as shown below.
 \end{align*}
 \end{solution}
 
-\end{description}
+\end{parts}
 
 
 \newpage
@@ -168,10 +168,10 @@ $i = 1, 2, \dots, k$. From each 256-bit integer $x'_i$ we form a 240-bit
 integer $z_i$ by deleting the 16 most significant bits. The random bit string 
 output by the algorithm is the concatenation $z_1 z_2 \dots z_k$.
 
-\begin{description}
+\begin{parts}
 
 % ==== PART A ====
-\item[a.] Suppose that $P$ and $Q$ were chosen so that for some integer $d$ 
+\part Suppose that $P$ and $Q$ were chosen so that for some integer $d$ 
 (known to the NSA), $Q = d \cdot P$. Show how to efficiently compute $e$ so 
 that $P = e \cdot Q$.
 
@@ -183,7 +183,7 @@ the desired value $e$ relatively easily.
 \end{solution}
 	
 % ==== PART B ====
-\item[b.] Show that $(x_{i+1}, y_{i+1}) = e \cdot (x'_i, y'_i)$ for 
+\part Show that $(x_{i+1}, y_{i+1}) = e \cdot (x'_i, y'_i)$ for 
 $i = 1, 2, \dots, k-1$.
 
 % ==== SOLUTION ====
@@ -196,7 +196,7 @@ Using the definitions above and the result from \textbf{a.}, we have
 \end{solution}
 	
 % ==== PART C ====
-\item[c.] Suppose that the NSA has intercepted $z_1 z_2$. Show that it 
+\part Suppose that the NSA has intercepted $z_1 z_2$. Show that it 
 can efficiently compute the remaining part of the \newline 
 pseudorandom sequence $z_3 z_4 \dots z_k$ (with high probability). 
 (Hint: $2^{17}$ is not a very large number when you are searching.)
@@ -214,6 +214,6 @@ it's easy to compute the rest of the sequence $z_3 z_4 \dots z_k$ as the
 sender does.
 \end{solution}
 
-\end{description}
+\end{parts}
 
 \end{document}

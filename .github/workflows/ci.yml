@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run repository lint checks
+        run: make lint
+
+  build:
+    needs: lint
+    if: >-
+      (github.event_name == 'push' && github.ref == 'refs/heads/main')
+      || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    container:
+      image: texlive/texlive:latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build solutions PDF
+        run: |
+          command -v make >/dev/null || (
+            apt-get update && apt-get install -y --no-install-recommends make
+          )
+          make
+
+      - name: Stage GitHub Pages site
+        run: |
+          mkdir -p _site/homework
+          cp build/solutions.pdf _site/homework/solutions.pdf
+          cat <<'EOF' > _site/index.html
+          <!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>EECS 475 Solutions</title>
+            <style>
+              body {
+                font-family: system-ui, -apple-system, sans-serif;
+                max-width: 42rem;
+                margin: 3rem auto;
+                padding: 0 1.25rem;
+                line-height: 1.6;
+                color: #1f2328;
+              }
+              h1 { margin-bottom: 0.25rem; }
+              p.subtitle { color: #59636e; margin-top: 0; }
+              a { color: #0969da; text-decoration: none; }
+              a:hover { text-decoration: underline; }
+            </style>
+          </head>
+          <body>
+            <h1>EECS 475 Solutions</h1>
+            <p class="subtitle">
+              Introduction to Cryptography &mdash; University of Michigan (Winter 2018)
+            </p>
+            <h2>Homework</h2>
+            <ul>
+              <li><a href="homework/solutions.pdf">All Homework Solutions (PDF)</a></li>
+            </ul>
+          </body>
+          </html>
+          EOF
+          chmod -R a+rX _site
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

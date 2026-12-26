@@ -168,6 +168,7 @@ homework/sections/*.pdf
 # Build output from `make` (build/solutions.pdf, build/sections/*.pdf, and
 # intermediate files for the main document, sections, and figures).
 build/
+_site/
 
 ## macOS / Python / C
 .DS_Store

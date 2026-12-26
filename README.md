@@ -3,6 +3,9 @@
 Homework solutions for University of Michigan's EECS 475 (Introduction to
 Cryptography, Winter 2018).
 
+The latest compiled PDF is published automatically via GitHub Pages at:
+`https://guerrad49.github.io/eecs/homework/solutions.pdf`
+
 ## Requirements
 
 - Full MacTeX (provides `latexmk`, `bibtex`, and the packages `exam`,
@@ -22,6 +25,7 @@ Always build through `make`, from the repository root:
     make figures         # build homework/figures/*.pdf (only what changed)
     make venv            # create homework/scripts/.venv, install deps
     make generated       # rerun homework/scripts/*.py -> homework/generated/
+    make lint            # run repo lint checks (80-char limit, refs, markers)
     make rebuild         # delete figure PDFs and rebuild everything
     make watch           # rebuild on save (latexmk -pvc)
     make clean           # remove build/ and figure PDFs
@@ -42,6 +46,9 @@ you replicate that setup (`TEXINPUTS=<repo root>:`, working directory
 ```
 .
 ├── Makefile             the build configuration (run `make help`)
+├── .github/workflows/   CI pipeline (lint on all branches; build + Pages on main)
+├── scripts/
+│   └── lint.py          repository lint checks (`make lint`)
 ├── preamble/
 │   ├── base.tex         main-document preamble (geometry, biblatex, hyperref, ...)
 │   ├── exam.tex         `exam` class config (solution title)
@@ -74,6 +81,8 @@ you replicate that setup (`TEXINPUTS=<repo root>:`, working directory
 
 ## Conventions
 
+- **Line length** is capped at 80 characters in `.tex`, `.py`, and `.c` files
+  (verbatim environments in `.tex` are exempt). Run `make lint` to verify.
 - **Preamble imports** use the `preamble/` path (`\input{preamble/base}`).
   Load `preamble/exam` and `preamble/listings` before `preamble/base` so
   `hyperref` stays last.

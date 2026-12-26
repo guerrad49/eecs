@@ -26,6 +26,7 @@ void printFrequency(FILE *in) {
     int freq[ALPHA_SIZE] = {0};
     char buffer = 0;
 
+    // @@ freq_begin
     while (fread(&buffer, sizeof(char), 1, in) == 1) {
         if (isalpha(buffer) == 0) { continue; }
         freq[buffer-97]++;
@@ -33,6 +34,7 @@ void printFrequency(FILE *in) {
 
     for (int i = 0; i < ALPHA_SIZE; i++)
         printf("%c %d\n", i+97, freq[i]);
+    // @@ freq_end
 
     fclose(in);
 }
@@ -42,6 +44,7 @@ void printDecrypt(FILE *in) {
     char buffer = 0;
     char dummy = 0;
 
+    // @@ decrypt_begin
     while (fread(&buffer, sizeof(char), 1, in) == 1) {
         if (isalpha(buffer) == 0) { continue; }
         
@@ -50,6 +53,7 @@ void printDecrypt(FILE *in) {
         dummy = ((dummy * 11) % 26) + 97;
         printf("%c", dummy);
     }
+    // @@ decrypt_end
 
     fclose(in);
 }

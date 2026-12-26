@@ -14,6 +14,7 @@ uint8_t  applySBox(uint8_t partition, char *name);
 
 
 int main() {
+    // @@ part_a_begin
     uint64_t K0 = 0x0123456789abcdef;  // 64-S_of_Bits long
 
     // PART A
@@ -30,13 +31,16 @@ int main() {
     // k1 is 48-S_of_Bits long.
     uint64_t K1 = applyTransform("permuted_choice_two", concat, 56);
     printf("%llx\n", K1);
+    // @@ part_a_end
 
 
     // PART B
+    // @@ part_b_begin
     uint64_t IP = applyTransform("initial_permutation", K0, 64);
     uint32_t L0 = IP >> 32;
     uint32_t R0 = IP & MASK_LOW_32;
     printf("%x   %x\n", L0, R0);
+    // @@ part_b_end
 
 
     // PART C
@@ -51,6 +55,7 @@ int main() {
 
 
     // PART E
+    // @@ part_e_begin
     uint8_t S_of_Bi[8] = {0};  // Elements are 4-bits long.
     uint8_t mask = 0x3f;       // Mask 6 low bits.
     char box_name[6];
@@ -62,14 +67,17 @@ int main() {
         A = A >> 6;
     }
     printf("\n");
+    // @@ part_e_end
 
 
     // PART F
+    // @@ part_f_begin
     uint32_t B_concat = S_of_Bi[0];
 
     for (int j = 1; j < 8; j++)
         B_concat = (B_concat << 4) ^ S_of_Bi[j];
     printf("%x\n", B_concat);
+    // @@ part_f_end
 
 
     // PART G
@@ -84,9 +92,11 @@ int main() {
 
 
     // PART I
+    // @@ part_i_begin
     uint64_t   swap = (R1 << 32) ^ R0;
     uint64_t cipher = applyTransform("ip_inverse", swap, 64);
     printf("%llx\n", cipher);
+    // @@ part_i_end
 
     return 0;
 }
@@ -95,6 +105,7 @@ int main() {
 //=============================================================================
 
 
+// @@ helpers_begin
 uint64_t applyTransform(char *name, uint64_t x, int x_size) {
     FILE *fp = fopen(name, "r");
     int buffer = 0;
@@ -130,3 +141,4 @@ uint8_t applySBox(uint8_t partition, char *name) {
 
     return (uint8_t) buffer;
 }
+// @@ helpers_end

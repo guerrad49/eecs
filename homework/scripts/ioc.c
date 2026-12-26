@@ -43,6 +43,7 @@ int main(int argc, char **argv) {
     
     setEngFrequency(eng_dist);
 
+    // @@ chi_loop_begin
     for (int k = 0; k < key_size; k++) {
         for (char ltr = 'a'; ltr <= 'z'; ltr++) {
             setCaesarShift(cipher, shift, k, key_size, ltr);
@@ -52,6 +53,7 @@ int main(int argc, char **argv) {
 
         keyword[k] = getChiMin(chi_vals);
     }
+    // @@ chi_loop_end
 
     printf("Keyword found:\t%s\n", keyword);
 
@@ -84,6 +86,7 @@ char* readCipher(FILE *f) {
     return data;
 }
 
+// @@ ioc_begin
 double* getAverageIOCs(char *in_cipher) {
     double *avgs = malloc(TRIALS*sizeof(double));
     int freq[ALPHA_SIZE] = {0};
@@ -118,6 +121,7 @@ double getIOC(int *freq) {
 
     return out;
 }
+// @@ ioc_end
 
 int getBestKeySize(double *avgs) {
     int guess = 0;
@@ -141,6 +145,7 @@ void setEngFrequency(double *arr) {
     fclose(f);
 }
 
+// @@ chi_funcs_begin
 void setCaesarShift(char *data, char *shifted, int start, int key, char c) {
     for (int i = start, j = 0; i < CIPHER_SIZE; i += key, j++) {
         if (data[i] >= c)
@@ -161,6 +166,7 @@ double getChiSq(double *edist, int size, int *cfreq) {
 
     return out;
 }
+// @@ chi_funcs_end
 
 char getChiMin(double *arr) {
     double min = 10000;
@@ -176,6 +182,7 @@ char getChiMin(double *arr) {
     return (idx + 97);
 }
 
+// @@ decrypt_begin
 char* getDecrypt(char *data, char *kword, int size) {
     char *ptext = malloc(CIPHER_SIZE*sizeof(char));
     int j = 0;
@@ -190,3 +197,4 @@ char* getDecrypt(char *data, char *kword, int size) {
 
     return ptext;
 }
+// @@ decrypt_end

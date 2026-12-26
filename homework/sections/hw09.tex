@@ -64,7 +64,10 @@ $\mathbf{0} || (T0 \oplus T1)$.
 \begin{solution}
 
 \begin{minipage}{0.55\linewidth}
-	We know that after three queries, the adversary gets $T_0$, $T_1$, and $T_2$ as defined in the problem. To compute the MAC, or tag, of $\mathbf{0} \Vert (T_0 \oplus T_1)$, we use the diagram on the right. The diagram on the right uses $E$ though we mean CBC. Notice two things:
+	We know that after three queries, the adversary gets $T_0$, $T_1$, and
+	$T_2$ as defined in the problem. To compute the MAC, or tag, of
+	$\mathbf{0} \Vert (T_0 \oplus T_1)$, we use the diagram on the right. The
+	diagram on the right uses $E$ though we mean CBC. Notice two things:
 	\begin{align*}
 		T_0 = \text{CBC}(K,\mathbf{0}) \oplus K_1 \quad &\Rightarrow \quad
 		\text{CBC}(K,\mathbf{0}) = T_0 \oplus K_1 \\

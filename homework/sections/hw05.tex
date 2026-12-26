@@ -264,8 +264,8 @@ in AES is $x^8 + x^4 + x^3 + x + 1$.)
 % ==== SOLUTION ====
 \begin{solution}
 
-Begin by applying the \nameref{fig:hw05:sbox} to the input block and shifting the 
-rows as shown below.
+Begin by applying the \nameref{fig:hw05:sbox} to the input block and shifting 
+the rows as shown below.
 
 \begin{center}
 \begin{minipage}[t]{0.3\textwidth}
@@ -304,8 +304,8 @@ rows as shown below.
 \end{minipage}
 \end{center}
 
-Next, apply \nameref{fig:hw05:mixcols} to the last column and handle overflow by 
-XOR-ing by the \nameref{fig:hw05:poly}.
+Next, apply \nameref{fig:hw05:mixcols} to the last column and handle overflow 
+by XOR-ing by the \nameref{fig:hw05:poly}.
 	\[
 	\begin{bmatrix}
 		02 & 03 & 01 & 01 \\

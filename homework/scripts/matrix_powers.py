@@ -5,7 +5,12 @@ from pathlib import Path
 import numpy as np
 
 MODULO = 5
-OUT_FILE = Path(__file__).resolve().parent.parent / "generated" / "hw08" / "powers_of_m"
+OUT_FILE = (
+    Path(__file__).resolve().parent.parent
+    / "generated"
+    / "hw08"
+    / "powers_of_m"
+)
 
 if __name__ == "__main__":
     blocks = []

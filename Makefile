@@ -24,7 +24,7 @@ FIG_PDF  := $(FIG_SRC:.tex=.pdf)
 SECTIONS := $(patsubst homework/sections/%.tex,%,\
               $(wildcard homework/sections/*.tex))
 
-.PHONY: all pdf figures generated venv rebuild watch clean help \
+.PHONY: all pdf figures generated venv lint rebuild watch clean help \
         $(SECTIONS)
 
 all: pdf
@@ -63,6 +63,10 @@ generated:
 	  echo "$(PYTHON) $$s"; $(PYTHON) $$s || exit 1; \
 	done
 
+# --- lint: check 80-char line limits, figures, markers, labels, and git tree ---
+lint:
+	python3 scripts/lint.py
+
 # --- full rebuild from scratch (reliable way to refresh stale figures) ---
 rebuild:
 	rm -f $(FIG_PDF)
@@ -84,6 +88,7 @@ help:
 	@echo "make figures    build homework/figures/*.pdf (what changed)"
 	@echo "make venv       create homework/scripts/.venv and install deps"
 	@echo "make generated  rerun homework/scripts/*.py -> generated/"
+	@echo "make lint       run repo lint checks (80-char limit, refs, markers)"
 	@echo "make rebuild    delete figure PDFs and rebuild everything"
 	@echo "make watch      rebuild on save (latexmk -pvc)"
 	@echo "make clean      remove build/ and figure PDFs"

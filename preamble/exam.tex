@@ -2,6 +2,14 @@
 
 \usepackage{xcolor}  % For the red solution title
 
+% Use "a." style part labels instead of exam's default "(a)".
+\renewcommand{\partlabel}{\alph{partno}.}
+
+% Because problems use \subsection*{Problem ...} instead of the `questions`
+% environment, step the `question` counter on each `parts` block so exam's
+% internal \label{part@\arabic{question}@\arabic{partno}} stays unique.
+\renewcommand{\partshook}{\stepcounter{question}}
+
 % Redefine the solution title to appear in bold red.
 \renewcommand{\solutiontitle}{%
     \noindent\textbf{\color{red}{Solution:}}%

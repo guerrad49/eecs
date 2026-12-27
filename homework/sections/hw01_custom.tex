@@ -6,10 +6,10 @@
 % Homework-specific listing style: highlight HW01 C identifiers.
 \lstdefinestyle{hw01C}{
 	style        = myCStyle,
-	morekeywords = [1]{TRIALS, ALPHA_SIZE, CIPHER_SIZE},
+	morekeywords = [1]{TRIALS, ALPHA_SIZE},
 	moreemph     = [2]{%
 		readCipher, getAverageIOCs, setFrequency, getIOC,
-		getBestKeySize, setEngFrequency, setCaesarShift,
+		getBestKeySize, loadEngFrequency, setCaesarShift,
 		getChiSq, getChiMin, getDecrypt,
 		printFrequency, printDecrypt
 	}
@@ -22,8 +22,8 @@
 
 \subsection*{Problem A}
 
-A precursor to the ADFGVX cipher was the ADFGX cipher which used a table such 
-as this:
+A precursor to the ADFGVX cipher was the ADFGX cipher, which used a table
+such as this:
 \begin{center}
 \begin{tabular}{ c | c c c c c }
 	  & A &  D  & F & G & X \\
@@ -32,37 +32,38 @@ as this:
 	D & d &  h  & o & z & k \\
 	F & q &  f  & v & s & n \\
 	G & g & i/j & c & u & x \\
-	X & m &  r  & e & w & y 
+	X & m &  r  & e & w & y
 \end{tabular}
 \end{center}
 
-Encrypt the phrase "neither do they spin" below. Use the grid on the left 
-below to write the two-letter substitutions row-wise. Then rearrange the 
-columns so that the column headers are in alphabetical order in the grid on 
+Encrypt the phrase ``neither do they spin'' below. Use the grid on the left
+below to write the two-letter substitutions row-wise. Then rearrange the
+columns so that the column headers are in alphabetical order in the grid on
 the right.
 \begin{center}
 \begin{tabular}{ || c | c | c | c | c || }
 	\hline
 	\textbf{M} & \textbf{E} & \textbf{R} & \textbf{I} & \textbf{T} \\
-	\hline & & & & \\ \hline & & & & \\	
+	\hline & & & & \\ \hline & & & & \\
 	\hline & & & & \\ \hline & & & & \\
 	\hline & & & & \\ \hline & & & & \\
 	\hline & & & & \\ \hline
 \end{tabular}
 \hspace{2cm}
-\begin{tabular}{ || *{5}{m{0.3cm} | } | }
-	\hline & & & & \\
-	\hline & & & & \\ \hline & & & & \\	
+\begin{tabular}{ || c | c | c | c | c || }
+	\hline
+	\phantom{\textbf{M}} & \phantom{\textbf{E}} & \phantom{\textbf{R}} &
+	\phantom{\textbf{I}} & \phantom{\textbf{T}} \\
+	\hline & & & & \\ \hline & & & & \\
 	\hline & & & & \\ \hline & & & & \\
 	\hline & & & & \\ \hline & & & & \\
 	\hline & & & & \\ \hline
 \end{tabular}
 \end{center}
 
-Write the ciphertext by reading out the grid on the right 
-column-wise.
+Write the ciphertext by reading out the grid on the right column-wise.
 
-%=== SOLUTION ===
+% ==== SOLUTION ====
 \begin{solution}
 
 Using the provided ADFGX table, fill out the two tables below.
@@ -108,7 +109,7 @@ Using the provided ADFGX table, fill out the two tables below.
 \end{tabular}
 \end{center}
 
-Thus, we have the encryption of the phrase "neither do they spin" below.
+Thus, we have the encryption of the phrase ``neither do they spin'' below.
 \begin{Verbatim}
 CIPHER: XAFDDFDFDDAFAXFDXADXGXDXFXGFGDDDXX
 \end{Verbatim}
@@ -129,31 +130,31 @@ Decrypt the following permutation substitution cipher.
 % Cipher from file.
 \VerbatimInput{data/hw01/b_cipher}
 
-%=== SOLUTION ===
+% ==== SOLUTION ====
 \begin{solution}
 
-The file \purpText{scripts/show\_outputs.c} is used to generate the frequency 
-distribution.
+The frequency distribution is generated using
+\codefile{scripts/hw01_freq_affine.c} (Listing~\ref{lst:hw01:freq}).
 
-% VSCode snippet.
 \lstinputlisting[
 	style              = hw01C,
+	belowskip          = 0pt,
+	caption            = {Letter frequency counter
+	                      (\codefile{scripts/hw01_freq_affine.c}).},
+	label              = lst:hw01:freq,
 	linerange          = {freq_begin-freq_end},
 	rangeprefix        = //\ @@\ ,
 	includerangemarker = false
-]{scripts/show_outputs.c}
+]{scripts/hw01_freq_affine.c}
+{\centering
+	\includestandalone[scale=0.72]{figures/hw01_freq_b}\par
+}
 
-\begin{center}
-	\includestandalone{figures/hw01_freq_b}
-\end{center}
-
-The frequency distribution is very close to that of a monoalphabetic cipher. 
-We can begin to take guesses for certain letters based on the distribution. 
-Notice, there is an 11-letter word repeated twice with a 5-letter prefix.
-
-% TODO: Update texlive first.
+The uneven peaks and valleys match typical English letter frequencies, with
+\verb|C| (37) and \verb|G| (24) standing out as strong candidates for
+\verb|e| and \verb|a|/\verb|t|. Notice also that an 11-letter pattern repeats
+twice alongside its 5-letter prefix:
 \begin{BVerbatim}[commandchars=\\\{\}]
-
     CIPHER: EMGLOSUDCGDNCUSWYSFHNSFCYKDPUMLWGYICOXYSIPJCKQPKUGKMGOLICGINCGACKSNI
     plain:          e   e     t   te           e       e            e   e  e
 
@@ -165,12 +166,24 @@ Notice, there is an 11-letter word repeated twice with a 5-letter prefix.
 
     CIPHER: \textcolor{red}{FZCCNDGYYSF}  EUEKUZCSOC  \textcolor{red}{FZCCN}  CIACZEJNCSHFZEJZEGMXCYHCJUMGKUCY
     plain:  thee      t       he  e  thee   e  eh   e  th  h    e  e      e
-	
 \end{BVerbatim}
 
-The prefix \verb|thee| suggests that \verb|F| probably does not correspond to 
-\verb|t|. Consider the word {\color{red}\verb|wheel|} instead and use this to 
-begin making some assertions and decrypt as shown below.
+The prefix \verb|thee| suggests that \verb|F| probably does not correspond to
+\verb|t|. Trying {\color{red}\verb|wheel|} (and \verb|wheelbarrow|) instead
+quickly unlocks the remaining substitutions (letters \verb|B, R, T, V| do not
+occur in the ciphertext):
+
+{\centering\small
+\begin{tabular}{ c | *{22}{c} }
+	\textbf{CIPHER} & A & C & D & E & F & G & H & I & J & K & L &
+	                  M & N & O & P & Q & S & U & W & X & Y & Z \\
+	\hline
+	\textbf{plain}  & v & e & b & i & w & a & f & d & c & s & y &
+	                  m & l & n & u & j & o & t & g & p & r & h
+\end{tabular}\par
+}
+
+Applying this mapping and adding word spacing yields the plaintext:
 % Plain from file.
 \VerbatimInput{data/hw01/b_plain}
 
@@ -186,29 +199,36 @@ begin making some assertions and decrypt as shown below.
 
 \subsection*{Problem C}
 
-Decrypt the following Vigenère ciphertext using the Index of Coincidence 
+Decrypt the following Vigenère ciphertext using the Index of Coincidence
 method.
 % Cipher from file.
 \VerbatimInput{data/hw01/c_cipher}
 
-%=== SOLUTION ===
+% ==== SOLUTION ====
 \begin{solution}
 
-Test keyword periods and analyze their corresponding Index of Coincidences 
-using functions from \purpText{scripts/ioc.c}.
+For a text of length $N$ with letter counts $f_0, \dots, f_{25}$, the Index of
+Coincidence $\text{IC} = \frac{1}{N(N-1)}\sum_{i=0}^{25} f_i(f_i - 1)$ is
+$\approx 0.067$ for English and $\approx 0.0385$ for uniform random text. Test
+candidate periods $k = 1, \dots, 20$ and average the Indices of Coincidence
+across the $k$ cosets using \codefile{scripts/hw01_vigenere_ioc.c}
+(Listing~\ref{lst:hw01:ioc}).
 
-% VSCode snippet.
 \lstinputlisting[
 	style              = hw01C,
+	caption            = {Average Index of Coincidence across candidate periods
+	                      (\codefile{scripts/hw01_vigenere_ioc.c}).},
+	label              = lst:hw01:ioc,
 	linerange          = {ioc_begin-ioc_end},
 	rangeprefix        = //\ @@\ ,
 	includerangemarker = false
-]{scripts/ioc.c}
+]{scripts/hw01_vigenere_ioc.c}
 
 \newpage
 
-The maximum of \verb|avgs| (output of \verb|getAverageIOCs|) yields 10 but 
-it's clear from the results below that 20 is also a possible period.
+The maximum of \verb|avgs| (output of \verb|getAverageIOCs|) occurs at period
+10 ($\approx 0.0636$), with a matching harmonic peak at period 20
+($\approx 0.0619$).
 
 \begin{minipage}{0.25\linewidth}
 	\begin{tabular}{ c c }
@@ -228,70 +248,79 @@ it's clear from the results below that 20 is also a possible period.
 	\includestandalone{figures/hw01_ioc_c}
 \end{minipage}
 
-\vspace{0.5cm}
+\vspace{0.3cm}
 
-Choose a period of 10 and try the 26 monoalphabetic ciphers to every 10th 
-letter of the ciphertext to obtain the Chi-Square statistics. This is done 
-using \purpText{scripts/ioc.c} (relevant parts shown below). Note that in 
-this document we use english frequency distribution from \cite{norvig} which 
-is passed as the argument \verb|edist| in \verb|getChiSq| below.
+Choose period 10 and test all 26 Caesar shifts on each coset using the
+Chi-Square statistic
+	\[ \chi^2 = \sum_{i=0}^{25} \frac{(O_i - E_i)^2}{E_i},
+	   \qquad E_i = N \cdot p_i, \]
+where $p_i$ is the English frequency distribution from \cite{norvig}
+(\codefile{data/hw01/eng_frequency}, passed as \verb|edist| in
+Listing~\ref{lst:hw01:chi_funcs}).
 
-% VSCode snippet.
 \lstinputlisting[
 	style              = hw01C,
+	caption            = {Per-position Caesar shift search
+	                      (\codefile{scripts/hw01_vigenere_ioc.c}).},
+	label              = lst:hw01:chi_loop,
 	linerange          = {chi_loop_begin-chi_loop_end},
 	rangeprefix        = //\ @@\ ,
 	includerangemarker = false
-]{scripts/ioc.c}
+]{scripts/hw01_vigenere_ioc.c}
 
-% VSCode snippet.
 \lstinputlisting[
 	style              = hw01C,
+	caption            = {Caesar shift and Chi-Square evaluation
+	                      (\codefile{scripts/hw01_vigenere_ioc.c}).},
+	label              = lst:hw01:chi_funcs,
 	linerange          = {chi_funcs_begin-chi_funcs_end},
 	rangeprefix        = //\ @@\ ,
 	includerangemarker = false
-]{scripts/ioc.c}
+]{scripts/hw01_vigenere_ioc.c}
 
 \newpage
 
-The values of \verb|shift| and \verb|chi_vals| are shown below.
+For the first coset ($k = 0$, length $N = 120$), the values of \verb|shift|
+and \verb|chi_vals| are shown below.
 
 \begin{center}
 \begin{tabular}{ c c c }
 	\textbf{Key} & \textbf{Caesar Shift} & \textbf{Chi-Sq} \\
-	a &	\verb|hfwrlmqdfuyryzzsyynjtjfwmstgynwrznkwlkxljkj...sgwjmfdnwbnqwjj| 
-		& 1139.65 \\
-	b &	\verb|gevqklpcetxqxyyrxxmisievlrsfxmvqymjvkjwkiji...rfvilecmvampvii| 
-		& 3627.85 \\
-	c &	\verb|fdupjkobdswpwxxqwwlhrhdukqrewlupxliujivjhih...qeuhkdbluzlouhh| 
-		& 876.493 \\
-	d &	\verb|ectoijnacrvovwwpvvkgqgctjpqdvktowkhtihuighg...pdtgjcaktykntgg| 
-		& 4924.34 \\
-	e &	\verb|dbsnhimzbqunuvvouujfpfbsiopcujsnvjgshgthfgf...ocsfibzjsxjmsff| 
-		& 826.637 \\
-	\rowcolor{yellow!75} f & 
-		\verb|carmghlyaptmtuunttieoearhnobtirmuifrgfsgefe...nbrehayirwilree| 
-		& 109.124 \\
+	a & \verb|hfwrlmqdfuyryzzsyynjtjfwmstgynwrznkwlkxljkj...sgwjmfdnwbnqwjj|
+	  & 1273.01 \\
+	b & \verb|gevqklpcetxqxyyrxxmisievlrsfxmvqymjvkjwkiji...rfvilecmvampvii|
+	  & 2051.36 \\
+	c & \verb|fdupjkobdswpwxxqwwlhrhdukqrewlupxliujivjhih...qeuhkdbluzlouhh|
+	  & 615.77 \\
+	d & \verb|ectoijnacrvovwwpvvkgqgctjpqdvktowkhtihuighg...pdtgjcaktykntgg|
+	  & 1438.82 \\
+	e & \verb|dbsnhimzbqunuvvouujfpfbsiopcujsnvjgshgthfgf...ocsfibzjsxjmsff|
+	  & 788.73 \\
+	\rowcolor{yellow!75} f &
+	    \verb|carmghlyaptmtuunttieoearhnobtirmuifrgfsgefe...nbrehayirwilree|
+	  & 34.91 \\
 	\vdots & \vdots & \vdots \\
-	z &	\verb|igxsmnregvzszaatzzokukgxntuhzoxsaolxmlymklk...thxkngeoxcorxkk| 
-		& 4619.63
+	z & \verb|igxsmnregvzszaatzzokukgxntuhzoxsaolxmlymklk...thxkngeoxcorxkk|
+	  & 4917.41
 \end{tabular}
 \end{center}
 
-This suggest that the letter \verb|f| was used to encode every 10th plaintext 
-letter. Hence, it is likely the first letter of the keyword. The full 
-Chi-Square analysis yields the keyword \verb|FLUXIONATE|.
+This suggests that the letter \verb|f| was used to encode every 10th plaintext
+letter, so it is the first letter of the keyword. Running the full Chi-Square
+analysis across all 10 positions yields the keyword \verb|FLUXIONATE|.
 
-% VSCode snippet.
 \lstinputlisting[
 	style              = hw01C,
+	caption            = {Vigenère decryption
+	                      (\codefile{scripts/hw01_vigenere_ioc.c}).},
+	label              = lst:hw01:vig_decrypt,
 	linerange          = {decrypt_begin-decrypt_end},
 	rangeprefix        = //\ @@\ ,
 	includerangemarker = false
-]{scripts/ioc.c}
+]{scripts/hw01_vigenere_ioc.c}
 
-Decrypt using \purpText{scripts/ioc.c} shown above and reformat to attain the 
-legible plaintext below.
+Decrypting with Listing~\ref{lst:hw01:vig_decrypt} and reformatting produces
+the legible plaintext below:
 % Plain from file.
 \VerbatimInput{data/hw01/c_plain}
 
@@ -311,41 +340,46 @@ Decrypt the following affine cipher.
 % Cipher from file.
 \VerbatimInput{data/hw01/d_cipher}
 
-%=== SOLUTION ===
+% ==== SOLUTION ====
 \begin{solution}
 
-Using some previous code, it's simple to generate the frequency distribution.
+Using the frequency counter from Listing~\ref{lst:hw01:freq}
+(\codefile{scripts/hw01_freq_affine.c}), we obtain the distribution below.
 
 \begin{center}
 	\includestandalone{figures/hw01_freq_d}
 \end{center}
 
-From the frequency, it's likely that \verb|C| and \verb|B| are ciphers for 
-\verb|e| and \verb|t| respectively. Assume this is true and solve the system 
-below.
+From the counts, \verb|C| (32) and \verb|B| (21) are strong candidates for
+\verb|e| (4) and \verb|t| (19), respectively. Assuming $E([a,b], 4) = 2$ and
+$E([a,b], 19) = 1$, we solve:
 	\[ \begin{bmatrix} 4 & 1 \\ 19 & 1 \end{bmatrix}
 	\begin{bmatrix} a \\ b \end{bmatrix}
 	\equiv
-	\begin{bmatrix} 2 \\ 1 \end{bmatrix} \tmod{26} 
-	\qquad \Rightarrow \qquad
-	\begin{bmatrix} a \\ b \end{bmatrix}
-	= 
-	\begin{bmatrix} 19 \\ 4 \end{bmatrix} \]
+	\begin{bmatrix} 2 \\ 1 \end{bmatrix} \tmod{26}. \]
+Subtracting the first congruence from the second gives
+$15a \equiv -1 \equiv 25 \tmod{26}$. Since $15 \cdot 7 = 105 \equiv 1
+\tmod{26}$, we obtain $a \equiv 7 \cdot 25 = 175 \equiv 19 \tmod{26}$ and
+$b \equiv 2 - 4(19) = -74 \equiv 4 \tmod{26}$.
 
-Attempt decrypting by implementing 
-	\[ D([19,4],C) := 11(C-4) \equiv p \tmod{26} \]
-as shown below from \purpText{scripts/show\_outputs.c}.
+Since $19 \cdot 11 = 209 \equiv 1 \tmod{26}$, we have
+$19^{-1} \equiv 11 \tmod{26}$ and decrypt via
+	\[ D([19,4],C) := 11(C - 4) \equiv p \tmod{26} \]
+using \codefile{scripts/hw01_freq_affine.c} (Listing~\ref{lst:hw01:affine_dec}
+with \verb|a_inv = 11|, \verb|b = 4|).
 
-% VSCode snippet.
 \lstinputlisting[
 	style              = hw01C,
+	caption            = {Affine cipher decryption
+	                      (\codefile{scripts/hw01_freq_affine.c}).},
+	label              = lst:hw01:affine_dec,
 	linerange          = {decrypt_begin-decrypt_end},
 	rangeprefix        = //\ @@\ ,
 	includerangemarker = false
-]{scripts/show_outputs.c}
+]{scripts/hw01_freq_affine.c}
 
-By introducing spacing to the plaintext generated, we see that our guess 
-worked since this yields the Canadian anthem!
+Adding word spacing confirms our guess, recovering the French lyrics of the
+Canadian national anthem (\textit{O Canada}):
 % Plain from file.
 \VerbatimInput{data/hw01/d_plain}
 

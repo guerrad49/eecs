@@ -4,19 +4,19 @@
 \begin{document}
 \begin{tikzpicture}
 	\matrix [matrix of math nodes] (m) {
-		Y & Z & V & W &   X & Y & Z & V & W \\
-		G & E & L & A &   R & G & E & L & A \\
-		C & D & S & T &   B & C & D & S & T \\
-		K & M & F & H & I/J & K & M & F & H \\
-		Q & U & N & O &   P & Q & U & N & O \\
-		Y & Z & V & W &   X & Y & Z & V & W \\
-		G & E & L & A &   R & G & E & L & A \\
-		C & D & S & T &   B & C & D & S & T \\
-		K & M & F & H & I/J & K & M & F & H \\
+		  Y &   Z &   V &   W &   X &   Y &   Z &   V &   W \\
+		  O &   R &   A &   L &   G &   O &   R &   A &   L \\
+		  M &   B &   I &   T &   H &   M &   B &   I &   T \\
+		  F & J/K &   C &   D &   E &   F & J/K &   C &   D \\
+		  S &   U &   N &   P &   Q &   S &   U &   N &   P \\
+		  Y &   Z &   V &   W &   X &   Y &   Z &   V &   W \\
+		  O &   R &   A &   L &   G &   O &   R &   A &   L \\
+		  M &   B &   I &   T &   H &   M &   B &   I &   T \\
+		  F & J/K &   C &   D &   E &   F & J/K &   C &   D \\
 	};
 
-	% Draw outlines.
-	\node[draw=red, thick, fit=(m-2-3)(m-6-7), inner sep=0pt] {};
+	% Draw outlines: blue = part a (given matrix), red = part b (algorithm).
 	\node[draw=cyan, thick, fit=(m-4-2)(m-8-6), inner sep=0pt] {};
+	\node[draw=red, thick, fit=(m-2-3)(m-6-7), inner sep=0pt] {};
 \end{tikzpicture}
 \end{document}

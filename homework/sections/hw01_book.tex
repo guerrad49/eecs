@@ -9,27 +9,32 @@
 
 \subsection*{Problem 3.1}
 
-A generalization of the Caesar cipher, known as the affine Caesar cipher, has 
-the following form: For each plaintext letter $p$, substitute the ciphertext 
+A generalization of the Caesar cipher, known as the affine Caesar cipher, has
+the following form: For each plaintext letter $p$, substitute the ciphertext
 letter $C$:
 	\[ C = E([a,b], p) = (ap + b) \tmod{26} \]
-A basic requirement of any encryption algorithm is that it be one-to-one. 
-That is, if $p \neq q$, then $E(k,p) \neq E(k,q)$. Otherwise, decryption is 
-impossible, because more than one plaintext character maps into the same 
-ciphertext character. The affine Caesar cipher is not one-to-one for all 
-values of $a$. For example, for $a = 2$ and $b = 3$, then \newline
+A basic requirement of any encryption algorithm is that it be one-to-one.
+That is, if $p \neq q$, then $E(k,p) \neq E(k,q)$. Otherwise, decryption is
+impossible, because more than one plaintext character maps into the same
+ciphertext character. The affine Caesar cipher is not one-to-one for all
+values of $a$. For example, for $a = 2$ and $b = 3$, then
 $E([a,b], 0) = E([a,b], 13) = 3$.
 
 \begin{parts}
 
 % ==== PART A ====
-\part Are there any limitations on the value of $b$? Explain why or why 
+\part Are there any limitations on the value of $b$? Explain why or why
 not.
 
 % ==== SOLUTION ====
 \begin{solution}
-Addition by $b$ represents a shift substitution. Therefore, impose 
-$b \in \mathbb{Z}_{26}$ so each shift is unique.
+No. There are no limitations on the value of $b$ for the cipher to be
+one-to-one. Adding $b \tmod{26}$ simply applies a cyclic shift on
+$\mathbb{Z}_{26}$, which is always a bijection: if
+$(ap + b) \equiv (aq + b) \tmod{26}$, subtracting $b$ from both sides yields
+$ap \equiv aq \tmod{26}$, so injectivity does not depend on $b$. Since any
+integer $b$ produces the same shift as $b \tmod{26}$, we restrict
+$b \in \mathbb{Z}_{26} = \{0, 1, \dots, 25\}$ only to avoid redundant keys.
 \end{solution}
 
 % ==== PART B ====
@@ -37,10 +42,13 @@ $b \in \mathbb{Z}_{26}$ so each shift is unique.
 
 % ==== SOLUTION ====
 \begin{solution}
-The decryption algorithm is easy to construct.
-	\[ D([a,b],C) := a^{-1}(C-b) \tmod{26} = p \]
-For $a^{-1} \tmod{26}$ to exists, we require $\gcd(a,26) = 1$. Hence, $a$ 
-cannot be even or 13.
+To invert $C \equiv ap + b \tmod{26}$, we construct the decryption function
+	\[ D([a,b],C) := a^{-1}(C - b) \tmod{26} = p. \]
+For $a^{-1} \tmod{26}$ to exist (equivalently, for $p \mapsto ap \tmod{26}$ to
+be one-to-one), we require $\gcd(a, 26) = 1$. Hence $a$ cannot be a multiple of
+$2$ or $13$. Restricting to $a \in \mathbb{Z}_{26}$, the 14 disallowed values
+are all even integers and $13$:
+	\[ a \notin \{0, 2, 4, 6, 8, 10, 12, 13, 14, 16, 18, 20, 22, 24\}. \]
 \end{solution}
 
 \end{parts}
@@ -55,19 +63,19 @@ cannot be even or 13.
 
 \subsection*{Problem 3.8}
 
-A disadvantage of the general monoalphabetic cipher is that both sender and 
-receiver must commit the permuted cipher sequence to memory. A common 
-technnique for avoiding this is to use a keyword from which the cipher 
-sequence can be generated. For example, using the keyword CRYPTO, write out 
-the keyword followed by unused letters in normal order and match this against 
+A disadvantage of the general monoalphabetic cipher is that both sender and
+receiver must commit the permuted cipher sequence to memory. A common
+technique for avoiding this is to use a keyword from which the cipher
+sequence can be generated. For example, using the keyword CRYPTO, write out
+the keyword followed by unused letters in normal order and match this against
 the plaintext letters:
 \begin{Verbatim}
 plain:  a b c d e f g h i j k l m n o p q r s t u v w x y z
 CIPHER: C R Y P T O A B D E F G H I J K L M N Q S U V W X Z
 \end{Verbatim}
 
-If it is felt that this process does not produce sufficient mixing, write the 
-remaining letters on successive lines and then generate the sequence by 
+If it is felt that this process does not produce sufficient mixing, write the
+remaining letters on successive lines and then generate the sequence by
 reading down the columns:
 \begin{Verbatim}[xleftmargin=3cm]
 C R Y P T O
@@ -82,31 +90,39 @@ This yields the sequence:
 C A H N X R B I Q Z Y D J S P E K U T F L V O G M W
 \end{Verbatim}
 
-Such a system is used in the example in Section 3.2 of \cite{textbook} 
-(the one that begins "it was disclosed yesterday"). Determine the keyword.
+Such a system is used in the example in Section 3.2 of \cite{textbook}
+(the one that begins ``it was disclosed yesterday''). Determine the keyword.
 
-% ==== SOLUTION =====
+% ==== SOLUTION ====
 \begin{solution}
 
-From the decrypt, we know the correspondence below:
+From the decrypt in Section 3.2 of \cite{textbook}, we know the
+correspondence below:
 \begin{Verbatim}
 plain:  a b c d e f g h i j k l m n o p q r s t u v w x y z
-CIPHER: S A H V P B J W U ? ? X T D M Y ? E O Z I F Q ? G ?	
+CIPHER: S A H V P B J W U ? ? X T D M Y ? E O Z I F Q ? G ?
 \end{Verbatim}
 
-The keyword must have a length of 6 so that \verb|A| and \verb|B| 
-line up horizontally.
+Because the cipher sequence is read down the columns, the first non-keyword
+row begins with \verb|A|, \verb|B|, \dots in alphabetical order. Notice that
+\verb|A| (at plaintext \verb|b|) and \verb|B| (at plaintext \verb|f|) are 4
+positions apart, meaning column 1 has 4 entries (\verb|S, A, H, V|). Placing
+all 26 letters into 4 rows requires $\lceil 26/4 \rceil = 7$ columns (5
+columns of height 4 and 2 columns of height 3), so the keyword has length 7.
+Arranging the known cipher alphabet into columns of heights
+$(4, 4, 4, 4, 4, 3, 3)$ and filling in the unused letters in alphabetical
+order across the lower rows yields:
 
-\begin{minipage}{0.2\linewidth}
+\begin{minipage}{0.25\linewidth}
 \begin{Verbatim}
 S P U T ? I ?
 A B ? D E F G
 H J ? M O Q ?
-V W X Y Z    
+V W X Y Z
 \end{Verbatim}
 \end{minipage}
 \qquad {\Huge $\Rightarrow$} \qquad
-\begin{minipage}{0.2\linewidth}
+\begin{minipage}{0.25\linewidth}
 \begin{Verbatim}
 S P U T N I K
 A B C D E F G
@@ -115,7 +131,7 @@ V W X Y Z
 \end{Verbatim}
 \end{minipage}
 
-With little effort, we see the keyword is \verb|SPUTNIK|.
+Thus, the keyword is \verb|SPUTNIK|.
 
 \end{solution}
 
@@ -129,8 +145,8 @@ With little effort, we see the keyword is \verb|SPUTNIK|.
 
 \subsection*{Problem 3.9}
 
-When the PT-109 American patrol boat, under the command of Lieutenant John F. 
-Kennedy, was sunk by a Japanese destroyer, a message was received at an 
+When the PT-109 American patrol boat, under the command of Lieutenant John F.
+Kennedy, was sunk by a Japanese destroyer, a message was received at an
 Australian wireless station in Playfair code:
 \begin{Verbatim}[xleftmargin=3cm]
 KXJEY UREBE ZWEHE WRYTU HEYFS
@@ -139,10 +155,10 @@ BOTEI ZONTX BYBNT GONEY CUZWR
 GDSON SXBOU YWRHE BAAHY USEDQ
 \end{Verbatim}
 
-The key used was \textit{royal new zealand navy}. Decrypt the 
+The key used was \textit{royal new zealand navy}. Decrypt the
 message. Translate \verb|TT| into tt.
 
-% ==== SOLUTION =====
+% ==== SOLUTION ====
 \begin{solution}
 
 Begin by creating the $5 \times 5$ Playfair matrix from the known keyword.
@@ -162,13 +178,13 @@ Begin by creating the $5 \times 5$ Playfair matrix from the known keyword.
 \end{tabular}
 \end{center}
 
-Then, we can break up the ciphertext into digrams and decrypt each 
-by applying the algorithm in reverse.
+Then, break up the ciphertext into digrams and decrypt each by applying the
+Playfair rules in reverse:
 % Playfair decrypt.
 \VerbatimInput{data/hw01/3_9_decrypt}
 
-When rearranging the cipher, we can ignore extra x's to get the 
-plaintext:
+Regrouping the decrypted letters into words and removing the filler \verb|x|'s
+yields the plaintext:
 \begin{Verbatim}
 pt boat one owe nine lost in action in blackett strait two miles
 sw meresu cove crew of twelve request any information
@@ -193,88 +209,89 @@ sw meresu cove crew of twelve request any information
 \begin{center}
 \begin{tabular}{ | c | c | c | c | c | }
 	\hline
-	M & F & H & I/J & K \\
+	J/K & C & D & E & F \\
 	\hline
-	U & N & O &   P & Q \\
+	  U & N & P & Q & S \\
 	\hline
-	Z & V & W &   X & Y \\
+	  Z & V & W & X & Y \\
 	\hline
-	E & L & A &   R & G \\
+	  R & A & L & G & O \\
 	\hline
-	D & S & T &   B & C \\
+	  B & I & T & H & M \\
 	\hline
 \end{tabular}
 \end{center}
 
 Encrypt this message:
 \begin{center}
-	Must see you over Cadogan West. Coming at once.
+	I only regret that I have but one life to give for my country.
 \end{center}
-\textit{Note:} This message is from the Sherlock Holmes story, The 
-Adventure of the Bruce-Partingon plans.
+\textit{Note:} This message is by Nathan Hale, a soldier in the American
+Revolutionary War.
 
-% ==== SOLUTION =====
+% ==== SOLUTION ====
 \begin{solution}
-Split the plaintext into digrams and add pad with an 'x' to encrypt as shown 
-below.
+Split the plaintext into digrams, inserting a filler \verb|x| between the
+repeated \verb|t|'s in ``regret that'' and padding the final letter with
+\verb|x|. Using \verb|K| to represent the combined \verb|J/K| cell, we obtain:
 \begin{Verbatim}
-plain:  mu st se ey ou ov er ca do ga nw es tc om in ga to nc ex
-CIPHER: UZ TB DL GZ PN NW LG TG TU ER VO LD BD UH FP ER HW QS RZ
+plain:  io nl yr eg re tx th at ih av eb ut on el if et og iv ef or my co un tr yx
+CIPHER: MA PA ZO QH GK HW HM LI TM IA KH PB AS DG MC DH RO CA FK RA FO FA NP BL ZY
 \end{Verbatim}
 \end{solution}
 
 % ==== PART B ====
-\part Repeat part \textbf{a.} using the keyword \textit{largest}.
+\part Repeat part \textbf{a.} using the Playfair matrix from Problem 3.10a
+(keyword \textit{algorithm}).
 
 % ==== SOLUTION ====
 \begin{solution}
-
-Using the keyword \textit{largest}, we construct the Playfair matrix below 
-and encrypt.
+Constructing the Playfair matrix with keyword \textit{algorithm} (combining
+\verb|J/K| to match part \textbf{a.} since \verb|I| appears in the keyword):
 \begin{center}
 \begin{tabular}{ | c | c | c | c | c | }
 	\hline \rowcolor{cyan!20}
-	L & A &   R & G & E \\
+	A & L & G & O & R \\
 	\hline
-	S \cellcolor{cyan!20} & T \cellcolor{cyan!20} & B & C & D \\
+	I \cellcolor{cyan!20} & T \cellcolor{cyan!20} &
+	H \cellcolor{cyan!20} & M \cellcolor{cyan!20} & B \\
 	\hline
-	F & H & I/J & K & M \\
+	C & D & E & F & J/K \\
 	\hline
-	N & O &   P & Q & U \\
+	N & P & Q & S & U \\
 	\hline
-	V & W &   X & Y & Z \\
+	V & W & X & Y & Z \\
 	\hline
 \end{tabular}
 \end{center}
-
+Encrypting the same digrams produces the exact same ciphertext:
 \begin{Verbatim}
-CIPHER: UZ TB DL GZ PN NW LG TG TU ER OV DL BD UH PF ER HW QS RZ
+CIPHER: MA PA ZO QH GK HW HM LI TM IA KH PB AS DG MC DH RO CA FK RA FO FA NP BL ZY
 \end{Verbatim}
-
 \end{solution}
 
 % ==== PART C ====
-\part How do you account for the results of this problem? Can you 
+\part How do you account for the results of this problem? Can you
 generalize your conclusion?
 
 % ==== SOLUTION ====
 \begin{solution}
-\newline  % Avoids inline error.
-\begin{minipage}{0.55\linewidth}
-The Playfair matrix can be thought of as a torus $\mathcal{T}$ by folding 
-and gluing the vertical edges to each other and the same with the horizontal 
-edges. The figure to the right shows the two Playfair matrices from parts 
-\textbf{a} and \textbf{b}, outlined in red and blue. Notice that they both 
-generate $\mathcal{T}$. It makes sense that our ciphertexts for parts 
-\textbf{a} and \textbf{b} were the same. If we wanted different ciphertexts, 
-we'd need to swap rows or columns of the Playfair matrix. This wouldn't be 
-equivalent to any shift and thus providing a new ciphertext.
+\mbox{}\par\smallskip
+\begin{minipage}{0.58\linewidth}
+A $5 \times 5$ Playfair matrix acts as a torus $\mathcal{T}$ (gluing opposite
+edges). In the tiled matrix on the right, part \textbf{a.} (cyan) is just
+part \textbf{b.} (red) cyclically shifted up by 2 rows (down by 3) and right
+by 1 column. Since all three Playfair rules depend only on relative row,
+column, and wrap-around neighbor positions on $\mathcal{T}$, both keys yield
+identical ciphertexts. In general, every $5 \times 5$ Playfair matrix belongs
+to an equivalence class of $5 \times 5 = 25$ cyclic row/column shifts that
+produce the exact same cipher.
 \end{minipage}
-\quad
-\begin{minipage}{0.4\linewidth}
-	\includestandalone{figures/hw01_playfair_torus}
+\hfill
+\begin{minipage}{0.38\linewidth}
+	\centering
+	\includestandalone[scale=0.82]{figures/hw01_playfair_torus}
 \end{minipage}
-
 \end{solution}
 
 \end{parts}
@@ -292,22 +309,23 @@ equivalent to any shift and thus providing a new ciphertext.
 \begin{parts}
 
 % ==== PART A ====
-\part Encrypt the message "meet me at the usual place at ten rather than 
-eight o clock" using the Hill cipher with the key 
-$\begin{bmatrix} 7 & 3 \\ 2 & 5 \end{bmatrix}$. 
+\part Encrypt the message ``meet me at the usual place at ten rather than
+eight o clock'' using the Hill cipher with the key
+$\begin{bmatrix} 7 & 3 \\ 2 & 5 \end{bmatrix}$.
 Show your calculations and the result.
 
 % ==== SOLUTION ====
 \begin{solution}
 
-Since the Hill cipher matrix $K \in \mathbb{Z}^{2 \times 2}$, we'll rewrite the 
-plaintext into digrams and convert to numeric. \newline
-We'll also pad the string with 'x' at the end to achieve an even length.
+Using the standard encoding $a = 0, b = 1, \dots, z = 25$ and row-vector
+convention $C = PK \tmod{26}$ from Section 3.2 of \cite{textbook} with
+$K \in \mathbb{Z}_{26}^{2 \times 2}$, split the plaintext into digrams and pad
+the final letter with \verb|x| to achieve an even length:
 \begin{Verbatim}
 plain: me et me at th eu su al pl ac ea tt en ra th er th an ei gh to cl oc kx
 \end{Verbatim}
 
-This gives us the following list of vectors $p_i$ for $1 \leq i \leq 24$:
+This gives the following 24 plaintext vectors $p_i$ for $1 \leq i \leq 24$:
 \begin{center}
 \begin{tabular}{ *{8}{ r } }
 	(12,4) & (4,19) & (12,4) & (0,19) & (19,7) & (4,20) & (18,20) & (0,11) \\
@@ -316,60 +334,66 @@ This gives us the following list of vectors $p_i$ for $1 \leq i \leq 24$:
 \end{tabular}
 \end{center}
 
-To encrypt, let $p_i$ be the $i^{\text{th}}$ row of matrix $P$ so that
+For example, the first digram \verb|me| $= (12, 4)$ encrypts as
+	\[ (12, 4)\begin{bmatrix} 7 & 3 \\ 2 & 5 \end{bmatrix}
+	= (92, 56) \equiv (14, 4) \tmod{26} = \verb|OE|. \]
+Stacking each $p_i$ as the $i^{\text{th}}$ row of
+$P \in \mathbb{Z}_{26}^{24 \times 2}$:
 \begin{align*}
-	PK =& 
+	PK &=
 	\begin{bmatrix}
-		12 & 4 & 12 &  0 & 19 & \dots & 14 & 10 \\
-		 4 & 19 & 4 & 19 &  7 & \dots &  2 & 23
+		12 &  4 & 12 &  0 & 19 & \dots & 14 & 10 \\
+		 4 & 19 &  4 & 19 &  7 & \dots &  2 & 23
 	\end{bmatrix}^T
 	\begin{bmatrix} 7 & 3 \\ 2 & 5 \end{bmatrix} \tmod{26} \\
-	\equiv& 
+	&\equiv
 	\begin{bmatrix}
 		14 & 14 & 14 & 12 & 17 & \dots & 24 & 12 \\
 		 4 &  3 &  4 & 17 & 14 & \dots &  0 & 15
-	\end{bmatrix}^T 
-	= \; C.
+	\end{bmatrix}^T
+	= C.
 \end{align*}
 
-We now convert each row $c_i$ of $C$ to alphabet characters to get the 
-ciphertext below.
+Converting each row $c_i$ of $C$ back to letters gives the ciphertext:
 \begin{Verbatim}
-CIPHER: OE OD OE MR QI KY WD XW EK CM PW CZ PZ RO AN SA EB FX KJ YA MP
+CIPHER: OE OD OE MR RO QI KY WD XW EK CM PW CZ PZ RO KT RO AN SA EB FX KJ YA MP
 \end{Verbatim}
 
 \end{solution}
 
 % ==== PART B ====
-\part Show the calculations for the corresponding decryption of the 
+\part Show the calculations for the corresponding decryption of the
 ciphertext to recover the original plaintext.
 
 % ==== SOLUTION ====
 \begin{solution}
 
-For decryption, compute $\det(K) = 29 \equiv 3 \tmod{26}$. Since 
-$9 \equiv 3^{-1} \tmod{26}$, we have
-	\[ K^{-1} 
-	= 9 \begin{bmatrix} 5 & -3 \\ -2 & 7 \end{bmatrix} 
-	\equiv \begin{bmatrix} 19 & 25 \\ 8 & 11 \end{bmatrix} \tmod{26} \]
+First compute $\det(K) = 7(5) - 3(2) = 29 \equiv 3 \tmod{26}$. Since
+$3 \cdot 9 = 27 \equiv 1 \tmod{26}$, we have $3^{-1} \equiv 9 \tmod{26}$ and
+	\[ K^{-1}
+	\equiv 9 \begin{bmatrix} 5 & -3 \\ -2 & 7 \end{bmatrix}
+	= \begin{bmatrix} 45 & -27 \\ -18 & 63 \end{bmatrix}
+	\equiv \begin{bmatrix} 19 & 25 \\ 8 & 11 \end{bmatrix} \tmod{26}. \]
 
-To obtain the plaintext, we simply take the product	
+Applying $K^{-1}$ to the first ciphertext digram \verb|OE| $= (14, 4)$ gives
+	\[ (14, 4)\begin{bmatrix} 19 & 25 \\ 8 & 11 \end{bmatrix}
+	= (298, 394) \equiv (12, 4) \tmod{26} = \verb|me|. \]
+In matrix form, all 24 digrams recover the plaintext matrix $P$ from part
+\textbf{a.}:
 \begin{align*}
-	CK^{-1} =& 
+	CK^{-1} &=
 	\begin{bmatrix}
 		14 & 14 & 14 & 12 & 17 & \dots & 24 & 12 \\
-		4 & 3 & 4 & 17 & 14 & \dots & 0 & 15
+		 4 &  3 &  4 & 17 & 14 & \dots &  0 & 15
 	\end{bmatrix}^T
 	\begin{bmatrix} 19 & 25 \\ 8 & 11 \end{bmatrix} \tmod{26} \\
-	\equiv& 
+	&\equiv
 	\begin{bmatrix}
-		12 & 4 & 12 & 0 & 19 & \dots & 14 & 10 \\
-		4 & 19 & 4 & 19 & 7 & \dots & 2 & 23
-	\end{bmatrix}
-	= P
+		12 &  4 & 12 &  0 & 19 & \dots & 14 & 10 \\
+		 4 & 19 &  4 & 19 &  7 & \dots &  2 & 23
+	\end{bmatrix}^T
+	= P.
 \end{align*}
-
-This recovers plaintext matrix $P$ from part \textbf{a}.
 
 \end{solution}
 
@@ -391,59 +415,67 @@ This recovers plaintext matrix $P$ from part \textbf{a}.
 % ==== PART B ====
 \part Determine the inverse mod 26 of
 	\[ \begin{bmatrix}
-		6  & 24 &  1 \\ 
-		13 & 16 & 10 \\ 
+		 6 & 24 &  1 \\
+		13 & 16 & 10 \\
 		20 & 17 & 15
 	\end{bmatrix} \]
 
 % ==== SOLUTION ====
 \begin{solution}
 
-Denote matrix $A$. To compute $A^{-1} \tmod{26}$, we first need the 
-determinant.
-	\[ \det(A) = 441 \equiv 25 \tmod{26} \]
+Denote this matrix by $A$. Expanding along the first row gives its
+determinant:
+\begin{align*}
+	\det(A)
+	&= 6(16 \cdot 15 - 10 \cdot 17)
+	   - 24(13 \cdot 15 - 10 \cdot 20)
+	   + 1(13 \cdot 17 - 16 \cdot 20) \\
+	&= 6(70) - 24(-5) + 1(-99)
+	 = 441 \equiv 25 \tmod{26}.
+\end{align*}
 
-We can then find the cofactors of 
-$A^T = 
+Following Section 3.2 of \cite{textbook},
+$[A^{-1}]_{ij} = (\det A)^{-1}(-1)^{i+j} D_{ji}$, where $(-1)^{i+j} D_{ji}$ is
+the $(i,j)$-cofactor $C_{i,j}$ of
+$A^T =
 \begin{bmatrix}
-	 6 & 13 & 20 \\ 
-	24 & 16 & 17 \\ 
+	 6 & 13 & 20 \\
+	24 & 16 & 17 \\
 	 1 & 10 & 15
 \end{bmatrix}$
-as shown below.
+(forming the adjugate matrix $\operatorname{adj}(A)$):
+\begin{alignat*}{3}
+	C_{1,1} &= +(16 \cdot 15 - 10 \cdot 17) = 70, &\quad
+	C_{1,2} &= -(24 \cdot 15 - 1 \cdot 17) = -343, &\quad
+	C_{1,3} &= +(24 \cdot 10 - 1 \cdot 16) = 224, \\
+	C_{2,1} &= -(13 \cdot 15 - 10 \cdot 20) = 5, &\quad
+	C_{2,2} &= +(6 \cdot 15 - 1 \cdot 20) = 70, &\quad
+	C_{2,3} &= -(6 \cdot 10 - 1 \cdot 13) = -47, \\
+	C_{3,1} &= +(13 \cdot 17 - 16 \cdot 20) = -99, &\quad
+	C_{3,2} &= -(6 \cdot 17 - 24 \cdot 20) = 378, &\quad
+	C_{3,3} &= +(6 \cdot 16 - 24 \cdot 13) = -216.
+\end{alignat*}
 
-\begin{multicols}{3}
-	$C_{1,1} = (-1)^2(16 \cdot 15 - 10 \cdot 17) \\
-	 C_{2,1} = (-1)^3(13 \cdot 15 - 10 \cdot 20)  \\
-	 C_{3,1} = (-1)^4(13 \cdot 17 - \cdot 16 \cdot 20)$
-	
-	$C_{1,2} = (-1)^3(24 \cdot 15 - 1 \cdot 17) \\
-	 C_{2,2} = (-1)^4(6 \cdot 15 - 1 \cdot 20)   \\
-	 C_{3,2} = (-1)^5(6 \cdot 17 - 24 \cdot 20)$
-	
-	$C_{1,3} = (-1)^4(24 \cdot 10 - 1 \cdot 16) \\
-	 C_{2,3} = (-1)^5(6 \cdot 10 - 1 \cdot 13)   \\
-	 C_{3,3} = (-1)^6(6 \cdot 16 - 24 \cdot 13)$
-\end{multicols}
-
-This allows us to create the adjoint matrix
-	\[ \text{adj}(A) =
+This gives the adjugate matrix
+	\[ \operatorname{adj}(A) =
 	\begin{bmatrix}
-		 70 & -343 &  224 \\ 
-		  5 &   70 &  -47 \\ 
+		 70 & -343 &  224 \\
+		  5 &   70 &  -47 \\
 		-99 &  378 & -216
-	\end{bmatrix} \]
+	\end{bmatrix}. \]
 
-Lastly, notice that $25 \cdot 25 \equiv 1 \tmod{26}$ so we take the product
-	\[ (\det(A))^{-1} \cdot \text{adj}(A) 
-	= 25 \cdot \text{adj}(A) 
-	\equiv 
+Lastly, since $25 \equiv -1 \tmod{26}$, we have
+$25 \cdot 25 \equiv 1 \tmod{26}$, so
+$(\det A)^{-1} \equiv 25 \equiv -1 \tmod{26}$, yielding
+	\[ A^{-1}
+	\equiv (\det A)^{-1} \cdot \operatorname{adj}(A)
+	\equiv -\operatorname{adj}(A)
+	\equiv
 	\begin{bmatrix}
-		 8 &  5 & 10 \\ 
-		21 &  8 & 21 \\ 
-		21 & 12 & 8
-	\end{bmatrix} \tmod{26} 
-	= A^{-1} \]
+		 8 &  5 & 10 \\
+		21 &  8 & 21 \\
+		21 & 12 &  8
+	\end{bmatrix} \tmod{26}. \]
 
 \end{solution}
 
@@ -459,35 +491,35 @@ Lastly, notice that $25 \cdot 25 \equiv 1 \tmod{26}$ so we take the product
 
 \subsection*{Problem 3.19}
 
-Using the Vigenère cipher, encrypt the word "explanation" using the word 
-"leg".
+Using the Vigenère cipher, encrypt the word ``cryptographic'' using the word
+``eng''.
 
 % ==== SOLUTION ====
 \begin{solution}
 
-Begin by repeating the keyword over the plaintext as shown below.
+Repeat the keyword over the plaintext:
 \begin{Verbatim}
-key:    legleglegle
-plain:  explanation
+key:    engengengenge
+plain:  cryptographic
 \end{Verbatim}
 
-We can then perform the required shifts by taking the sum mod 26.
+Using $a = 0, b = 1, \dots, z = 25$, apply
+$C_i = (p_i + k_{i \tmod{3}}) \tmod{26}$ to each letter:
 \begin{center}
-\begin{tabular}{ *{12}{| c } | }
+\begin{tabular}{ *{14}{| c } | }
 	\hline
-		key & 11 &  4 &  6 & 11 & 4 &  6 & 11 &  4 &  6 & 11 &  4 \\
+	   key & 4 & 13 &  6 &  4 & 13 &  6 &  4 & 13 & 6 &  4 & 13 &  6 & 4 \\
 	\hline
-		plain &  4 & 23 & 15 & 11 & 0 & 13 &  0 & 19 &  8 & 14 & 13 \\
+	 plain & 2 & 17 & 24 & 15 & 19 & 14 &  6 & 17 & 0 & 15 &  7 &  8 & 2 \\
 	\hline
-	CIPHER & 15 &  1 & 21 & 22 & 4 & 19 & 11 & 23 & 14 & 25 & 17 \\
+	CIPHER & 6 &  4 &  4 & 19 &  6 & 20 & 10 &  4 & 6 & 19 & 20 & 14 & 6 \\
 	\hline
 \end{tabular}
 \end{center}
 
-Encryption is completed by writing the numerical values into an alphabetic 
-ciphertext.
+Converting the numerical values back to letters yields the ciphertext:
 \begin{Verbatim}
-CIPHER: PBVWETLXOZR
+CIPHER: GEETGUKEGTUOG
 \end{Verbatim}
 
 \end{solution}

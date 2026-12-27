@@ -33,10 +33,12 @@ VERBATIM_BEGIN_RE = re.compile(r"\\begin\{(verbatim|Verbatim|BVerbatim)\}")
 VERBATIM_END_RE = re.compile(r"\\end\{(verbatim|Verbatim|BVerbatim)\}")
 STANDALONE_RE = re.compile(r"\\includestandalone(?:\[[^\]]*\])?\{([^}]+)\}")
 VERBATIM_INPUT_RE = re.compile(r"\\VerbatimInput(?:\[[^\]]*\])?\{([^}]+)\}")
+CODEFILE_RE = re.compile(r"\\codefile\{([^}]+)\}")
 LST_INPUT_RE = re.compile(
     r"\\lstinputlisting(?:\[([^\]]*)\])?\{([^}]+)\}", re.DOTALL
 )
 LINERANGE_RE = re.compile(r"linerange\s*=\s*\{([^}]+)\}")
+LST_LABEL_RE = re.compile(r"label\s*=\s*\{?([A-Za-z0-9_:-]+)\}?")
 LABEL_RE = re.compile(r"\\label\{([^}]+)\}")
 HW_PREFIX_RE = re.compile(r"^(hw\d+)")
 
@@ -174,6 +176,14 @@ def check_sections(errors: list[str]) -> None:
                         f"homework/{target}"
                     )
 
+            for match in CODEFILE_RE.finditer(code):
+                target = match.group(1).strip()
+                if not (HOMEWORK / target).is_file():
+                    errors.append(
+                        f"{rel}:{lineno}: missing \\codefile target "
+                        f"homework/{target}"
+                    )
+
             hw_match = HW_PREFIX_RE.match(path.stem)
             expected_prefix = f"{hw_match.group(1)}:" if hw_match else None
             for match in LABEL_RE.finditer(code):
@@ -192,11 +202,29 @@ def check_sections(errors: list[str]) -> None:
                 else:
                     seen_labels[label] = (rel, lineno)
 
-        # Multi-line \lstinputlisting check (script existence + range markers).
+        # Multi-line \lstinputlisting check (script existence, labels, markers).
+        hw_match = HW_PREFIX_RE.match(path.stem)
+        expected_prefix = f"{hw_match.group(1)}:" if hw_match else None
         for match in LST_INPUT_RE.finditer(joined):
             opts = match.group(1) or ""
             target = match.group(2).strip()
             lineno = joined[: match.start()].count("\n") + 1
+            lst_label = LST_LABEL_RE.search(opts)
+            if lst_label:
+                label = lst_label.group(1).strip()
+                if expected_prefix and expected_prefix not in label:
+                    errors.append(
+                        f"{rel}:{lineno}: listing label '{label}' must "
+                        f"include prefix '{expected_prefix}'"
+                    )
+                if label in seen_labels:
+                    prev_path, prev_line = seen_labels[label]
+                    errors.append(
+                        f"{rel}:{lineno}: duplicate label '{label}' "
+                        f"(first defined at {prev_path}:{prev_line})"
+                    )
+                else:
+                    seen_labels[label] = (rel, lineno)
             script_path = HOMEWORK / target
             if not script_path.is_file():
                 errors.append(

@@ -31,9 +31,14 @@
 % Tight mod.
 \newcommand{\tmod}[1]{\mkern+4mu\mathrm{mod}\ #1}
 
-% Purple italic text (used for file path callouts).
+% Purple italic text (legacy callout macro).
 \newcommand{\purpText}[1]{%
     \textit{\textcolor{purple}{#1}}%
+}
+
+% Monospace purple file path (handles underscores without escaping via url).
+\DeclareRobustCommand{\codefile}[1]{%
+    \textcolor{purple}{\nolinkurl{#1}}%
 }
 
 \usepackage{hyperref}          % Load last
